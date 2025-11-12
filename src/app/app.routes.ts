@@ -6,8 +6,11 @@ import { DevProductsComponent } from './dev/dev-products.component';
 import { DevProductRatingComponent } from './dev/dev-product-rating.component';
 import { AppPlaceholderComponent } from './app-placeholder.component';
 import { Auth } from './auth/auth';
+import { Products } from './products/products';
 import { guestGuard } from './services/guest.guard';
 import { authGuard } from './services/auth.guard';
+import { Product } from './product/product';
+
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
   { path: 'dev', component: DevIndexComponent },
@@ -17,5 +20,12 @@ export const routes: Routes = [
 
   { path: 'auth', canActivate: [guestGuard], component: Auth },
   { path: 'app', canActivate: [authGuard], component: AppPlaceholderComponent },
+  {
+    path: 'products',
+    canActivate: [authGuard],
+    component: Products,
+    children: [{ path: ':id/rating', canActivate: [authGuard], component: Product }],
+  },
+
   { path: '**', redirectTo: '' },
 ];

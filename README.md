@@ -1,59 +1,205 @@
-# MyShop
+# 🅰️ Angular 20 App — Material UI + Tailwind + Storybook
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+A modern Angular 20 project using **Angular Material** for UI, **Tailwind CSS** for utility styling, **RxJS** for global state, and **Storybook** for component documentation.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🚀 Features
+
+- ✅ Angular 20 with standalone components
+- 🎨 Angular Material + Tailwind CSS styling
+- 🔁 RxJS-based global state (auth, products)
+- 💬 Storybook integration for visual component testing
+- 🧱 Modern control flow: `@defer`, `@let`, `@if`
+- 🔐 Auth service with token persistence in `localStorage`
+- 🛍️ Product list using `MatTable` and deferred loading
+
+---
+
+## 🧩 Project Structure
+
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── login-form/
+│   │   │   ├── login-form.component.ts
+│   │   │   ├── login-form.component.html
+│   │   │   └── login-form.stories.ts
+│   │   ├── products/
+│   │   │   ├── products.component.ts
+│   │   │   ├── products.component.html
+│   │   │   └── products.stories.ts
+│   │   └── product-detail/
+│   │       ├── product-detail.component.ts
+│   │       └── product-detail.component.html
+│   ├── services/
+│   │   ├── auth.service.ts
+│   │   └── products.service.ts
+│   └── app.routes.ts
+└── styles.css (Tailwind entry)
+```
+
+---
+
+## ⚙️ Installation
+
+### 1️⃣ Clone the repo
+
+```bash
+git clone https://github.com/yourusername/angular20-material-storybook.git
+cd angular20-material-storybook
+```
+
+### 2️⃣ Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 🧵 Setup Environment
+
+For Angular, use `environment.ts` instead:
+
+```ts
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8000/api',
+};
+```
+
+---
+
+## 🎨 Tailwind CSS Setup
+
+Tailwind is already configured (via `postcss.config.cjs` and `tailwind.config.cjs`).
+
+If you add new HTML classes, run:
+
+```bash
+npm run build
+```
+
+to ensure purging works correctly.
+
+---
+
+## 🧱 Running the Angular App
+
+```bash
+npm start
+```
+
+or
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Then open your browser at **[http://localhost:4200](http://localhost:4200)**.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 📘 Running Storybook
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Storybook is integrated for UI component testing.
 
 ```bash
-ng generate --help
+npm run storybook
 ```
 
-## Building
+Then visit **[http://localhost:6006](http://localhost:6006)**.
 
-To build the project run:
+To build Storybook for deployment:
 
 ```bash
-ng build
+npm run build-storybook
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Output will be in `.storybook-static/`.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 🧰 Common Commands
 
-```bash
-ng test
+| Command                   | Description                 |
+| ------------------------- | --------------------------- |
+| `npm start`               | Run Angular dev server      |
+| `npm run build`           | Build app for production    |
+| `npm run lint`            | Lint code                   |
+| `npm run test`            | Run unit tests              |
+| `npm run storybook`       | Launch Storybook            |
+| `npm run build-storybook` | Build Storybook static site |
+
+---
+
+## 🔐 Authentication Flow
+
+- Login via the `LoginFormComponent`
+- The `AuthService` sends credentials to `/api/auth/token/`
+- Stores `{ access, refresh }` in `localStorage`
+- Exposes `isAuthenticated` getter for guards + templates
+- Guards redirect unauthenticated users to `/auth`
+
+---
+
+## 🛍️ Product Features
+
+- Fetches products via `/api/products/`
+- Displays table with Material UI + sorting
+- Uses `@defer` and `@loading` for lazy-rendered UX
+- Product detail view fetches `/api/products/:id/rating/`
+- RxJS observables manage state and async flow
+
+---
+
+## 🧱 Storybook Example
+
+Example: `login-form.stories.ts`
+
+```ts
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { LoginFormComponent } from './login-form.component';
+
+const meta: Meta<LoginFormComponent> = {
+  title: 'Auth/Login Form',
+  component: LoginFormComponent,
+  decorators: [
+    moduleMetadata({
+      imports: [LoginFormComponent],
+    }),
+  ],
+};
+
+export default meta;
+type Story = StoryObj<LoginFormComponent>;
+
+export const Default: Story = {
+  args: {},
+};
 ```
 
-## Running end-to-end tests
+Run `npm run storybook` to preview it.
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## 🧭 Routing Rules
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- `/auth` → Login page (if not authenticated)
+- `/products` → Product list
+- `/products/:id` → Product details + rating
+- AuthGuard prevents navigation when not logged in
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🧩 Technologies Used
+
+| Tech                 | Purpose               |
+| -------------------- | --------------------- |
+| **Angular 20**       | Core framework        |
+| **Angular Material** | UI components         |
+| **Tailwind CSS**     | Utility-first styling |
+| **RxJS**             | State management      |
+| **Storybook 7+**     | UI documentation      |

@@ -1,0 +1,24 @@
+@let rating = rating$ | async;
+
+@defer (when rating) {
+  @if (rating) {
+    <mat-card class="p-6 max-w-md mx-auto shadow-md rounded-xl">
+      <h2 class="text-xl font-semibold mb-2 text-center">Product #{{ rating.product_id }}</h2>
+
+      <div class="text-center text-gray-700">
+        <p class="text-lg font-medium">Average Rating: ⭐ {{ rating.avg_rating }}</p>
+        <p>Total Votes: {{ rating.count }}</p>
+      </div>
+    </mat-card>
+  }
+
+} @placeholder {
+  <mat-card class="p-6 text-gray-500 text-center">
+    <p>Preparing rating info...</p>
+  </mat-card>
+
+} @loading {
+  <div class="flex justify-center p-10">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+}
