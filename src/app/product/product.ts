@@ -6,10 +6,11 @@ import { Observable, switchMap } from 'rxjs';
 import { MatCard } from '@angular/material/card';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { AsyncPipe } from '@angular/common';
+import { ProductCard } from '../components/product-card/product-card';
 
 @Component({
   selector: 'app-product',
-  imports: [MatCard, MatProgressSpinner, AsyncPipe],
+  imports: [MatCard, MatProgressSpinner, AsyncPipe, ProductCard],
   templateUrl: './product.html',
   styleUrl: './product.css',
 })

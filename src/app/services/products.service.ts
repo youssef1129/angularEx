@@ -1,36 +1,32 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';
-import { IProducts, ProductRating } from '../types/globalTypes';
+import { IProducts, ProductRating, ProductsParams } from '../types/globalTypes';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductsService {
-  private readonly ProductsApiUrl = '/api/products/';
-  private readonly ProductApiUrl = '/api/products/';
+  private readonly ApiUrl = '/api/products/';
 
   private readonly _products$ = new BehaviorSubject<IProducts | null>(null);
   readonly products$ = this._products$.asObservable();
 
-  page = 1;
-  pageSize = 10;
-  minRating = 0;
-  ordering = '';
-
   constructor(private http: HttpClient) {}
 
-  loadProducts(): Observable<IProducts> {
+  loadProducts(
+    productParams: ProductsParams = { page: 1, pageSize: 10, minRating: 0, ordering: '' },
+  ): Observable<IProducts> {
     const params = new HttpParams({
       fromObject: {
-        page: this.page,
-        page_size: this.pageSize,
-        min_rating: this.minRating,
-        ordering: this.ordering,
+        page: productParams.page,
+        page_size: productParams.pageSize,
+        min_rating: productParams.minRating,
+        ordering: productParams.ordering,
       } as any,
     });
 
-    return this.http.get<IProducts>(this.ProductsApiUrl, { params }).pipe(
+    return this.http.get<IProducts>(this.ApiUrl, { params }).pipe(
       tap((data) => {
         this._products$.next(data);
       }),
@@ -42,6 +38,6 @@ export class ProductsService {
   }
 
   getProductRating(id: number): Observable<ProductRating> {
-    return this.http.get<ProductRating>(`${this.ProductApiUrl}${id}/rating/`);
+    return this.http.get<ProductRating>(`${this.ApiUrl}${id}/rating/`);
   }
 }

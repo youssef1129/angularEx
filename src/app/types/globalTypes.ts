@@ -25,3 +25,10 @@ export interface ProductRating {
   avg_rating: number;
   count: number;
 }
+
+export interface ProductsParams {
+  page: number;
+  pageSize: number;
+  minRating: number;
+  ordering: string;
+}

@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { LoginFormComponent } from './Login-Form';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AuthService } from '../services/auth';
+import { LoginForm } from '../components/login-form/login-form';
 
 @Component({
   selector: 'app-auth',
-  imports: [LoginFormComponent, MatSnackBarModule],
+  imports: [LoginForm, MatSnackBarModule],
   templateUrl: './auth.html',
   styleUrl: './auth.css',
 })

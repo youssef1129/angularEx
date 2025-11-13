@@ -2,70 +2,16 @@
 
 @defer (when products) {
   @if (products) {
-    <mat-card class="p-4 shadow-md rounded-xl">
-      <h2 class="text-lg font-semibold mb-4">Product List</h2>
-
-      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z2 w-full">
-        <!-- ID -->
-        <ng-container matColumnDef="id">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
-          <td mat-cell *matCellDef="let p">{{ p.id }}</td>
-        </ng-container>
-
-        <!-- Name -->
-        <ng-container matColumnDef="name">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
-          <td mat-cell *matCellDef="let p">{{ p.name }}</td>
-        </ng-container>
-
-        <!-- Price -->
-        <ng-container matColumnDef="price">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Price</th>
-          <td mat-cell *matCellDef="let p">{{ p.price | currency: 'USD' }}</td>
-        </ng-container>
-
-        <!-- Avg Rating -->
-        <ng-container matColumnDef="_avg">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Avg Rating</th>
-          <td mat-cell *matCellDef="let p">{{ p._avg ?? '—' }}</td>
-        </ng-container>
-
-        <!-- Created -->
-        <ng-container matColumnDef="created_at">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Created</th>
-          <td mat-cell *matCellDef="let p">{{ p.created_at | date: 'mediumDate' }}</td>
-        </ng-container>
-
-        <ng-container matColumnDef="action">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>action</th>
-          <td mat-cell *matCellDef="let p">
-            <button
-              mat-button="filled"
-              routerLink="/products/{{ p.id }}/rating"
-              color="primary"
-              type="button"
-            >
-              View
-            </button>
-          </td>
-        </ng-container>
-
-        <!-- Header + Rows -->
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-
-        <!-- No Data Row -->
-        <tr class="mat-row" *matNoDataRow>
-          <td class="mat-cell" colspan="5">No products found</td>
-        </tr>
-      </table>
-
-      <p class="text-sm text-gray-500 mt-4">Total products: {{ products.count }}</p>
-    </mat-card>
+    <app-products-list
+      [products]="products"
+      [ordering]="ordering()"
+      (orderingChange)="onOrderingChange($event)"
+      (pageChange)="onPageChange($event)"
+    ></app-products-list>
   }
 } @placeholder {
-  <mat-card class="p-4 text-gray-500">
-    <p>Preparing product list...</p>
+  <mat-card class="p-4 text-gray-500 text-center">
+    <p>Loading product list...</p>
   </mat-card>
 } @loading {
   <div class="flex justify-center p-10">

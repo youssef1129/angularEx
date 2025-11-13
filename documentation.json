@@ -2,6 +2,181 @@
     "pipes": [],
     "interfaces": [
         {
+            "name": "IProduct",
+            "id": "interface-IProduct-9021841b7c9d33cc6cc453c6f58838d250371f8e97493677267266bb0aef178f78a2c4a13c712f62c84343b7689948d37c755b983c5b61d6a76afc6b113e1a80",
+            "file": "src/app/types/globalTypes.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "export interface IProductRating {\n  user_id: number;\n  value: number;\n}\n\nexport interface IProduct {\n  id: number;\n  name: string;\n  price: number;\n  created_at: string;\n  owner_id: number;\n  ratings: IProductRating[];\n  _avg: number;\n}\n\nexport interface IProducts {\n  count: number;\n  next: string | null;\n  previous: string | null;\n  results: IProduct[];\n}\n\nexport interface ProductRating {\n  product_id: number;\n  avg_rating: number;\n  count: number;\n}\n",
+            "properties": [
+                {
+                    "name": "_avg",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13
+                },
+                {
+                    "name": "created_at",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 10
+                },
+                {
+                    "name": "id",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 7
+                },
+                {
+                    "name": "name",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 8
+                },
+                {
+                    "name": "owner_id",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 11
+                },
+                {
+                    "name": "price",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 9
+                },
+                {
+                    "name": "ratings",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "IProductRating[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 12
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": []
+        },
+        {
+            "name": "IProductRating",
+            "id": "interface-IProductRating-9021841b7c9d33cc6cc453c6f58838d250371f8e97493677267266bb0aef178f78a2c4a13c712f62c84343b7689948d37c755b983c5b61d6a76afc6b113e1a80",
+            "file": "src/app/types/globalTypes.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "export interface IProductRating {\n  user_id: number;\n  value: number;\n}\n\nexport interface IProduct {\n  id: number;\n  name: string;\n  price: number;\n  created_at: string;\n  owner_id: number;\n  ratings: IProductRating[];\n  _avg: number;\n}\n\nexport interface IProducts {\n  count: number;\n  next: string | null;\n  previous: string | null;\n  results: IProduct[];\n}\n\nexport interface ProductRating {\n  product_id: number;\n  avg_rating: number;\n  count: number;\n}\n",
+            "properties": [
+                {
+                    "name": "user_id",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 2
+                },
+                {
+                    "name": "value",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 3
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": []
+        },
+        {
+            "name": "IProducts",
+            "id": "interface-IProducts-9021841b7c9d33cc6cc453c6f58838d250371f8e97493677267266bb0aef178f78a2c4a13c712f62c84343b7689948d37c755b983c5b61d6a76afc6b113e1a80",
+            "file": "src/app/types/globalTypes.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "export interface IProductRating {\n  user_id: number;\n  value: number;\n}\n\nexport interface IProduct {\n  id: number;\n  name: string;\n  price: number;\n  created_at: string;\n  owner_id: number;\n  ratings: IProductRating[];\n  _avg: number;\n}\n\nexport interface IProducts {\n  count: number;\n  next: string | null;\n  previous: string | null;\n  results: IProduct[];\n}\n\nexport interface ProductRating {\n  product_id: number;\n  avg_rating: number;\n  count: number;\n}\n",
+            "properties": [
+                {
+                    "name": "count",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17
+                },
+                {
+                    "name": "next",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18
+                },
+                {
+                    "name": "previous",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19
+                },
+                {
+                    "name": "results",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "IProduct[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 20
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": []
+        },
+        {
             "name": "Paginated",
             "id": "interface-Paginated-cdaf232a923081b52b239157f41ccdebb4adc0a5013e256a07fa5a69f8cd4f4d13cb3b24f353b4a2827491a9db27c71816b920e4a37cbb89ecaa60caaca12604",
             "file": "src/app/dev/dev-products.component.ts",
@@ -190,6 +365,51 @@
             "duplicateName": "Product-1"
         },
         {
+            "name": "ProductRating",
+            "id": "interface-ProductRating-9021841b7c9d33cc6cc453c6f58838d250371f8e97493677267266bb0aef178f78a2c4a13c712f62c84343b7689948d37c755b983c5b61d6a76afc6b113e1a80",
+            "file": "src/app/types/globalTypes.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "export interface IProductRating {\n  user_id: number;\n  value: number;\n}\n\nexport interface IProduct {\n  id: number;\n  name: string;\n  price: number;\n  created_at: string;\n  owner_id: number;\n  ratings: IProductRating[];\n  _avg: number;\n}\n\nexport interface IProducts {\n  count: number;\n  next: string | null;\n  previous: string | null;\n  results: IProduct[];\n}\n\nexport interface ProductRating {\n  product_id: number;\n  avg_rating: number;\n  count: number;\n}\n",
+            "properties": [
+                {
+                    "name": "avg_rating",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 25
+                },
+                {
+                    "name": "count",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 26
+                },
+                {
+                    "name": "product_id",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 24
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": []
+        },
+        {
             "name": "RatingResponse",
             "id": "interface-RatingResponse-dda337ba2dad08b7178fb40b2c2d174b11b20cec67ebd8cbef1f29695e71ffb9237092eae5db130c3e7b78fb9d70e17efcd6edc92aa8d02e59118bdefba7863c",
             "file": "src/app/dev/dev-product-rating.component.ts",
@@ -295,6 +515,44 @@
             "extends": []
         },
         {
+            "name": "TokenResponse",
+            "id": "interface-TokenResponse-9cd38d6d3156ac52fee99272ecd2998637f94a79d5a016ed535597f6b8a5d488b67caae9e993960617acf3dacccab14d53ffc737a3235263171916f89426842b-1",
+            "file": "src/app/services/auth.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "import { inject, Injectable } from '@angular/core';\r\nimport { HttpClient } from '@angular/common/http';\r\nimport { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';\r\nimport { Router } from '@angular/router';\r\n\r\nexport interface TokenResponse {\r\n  access: string;\r\n  refresh: string;\r\n}\r\n\r\n@Injectable({\r\n  providedIn: 'root',\r\n})\r\nexport class AuthService {\r\n  private readonly apiUrl = '/api/auth/token/';\r\n\r\n  private readonly _token$ = new BehaviorSubject<TokenResponse | null>(null);\r\n  readonly token$ = this._token$.asObservable();\r\n  private router = inject(Router);\r\n\r\n  constructor(private http: HttpClient) {}\r\n\r\n  login(username: string, password: string): Observable<TokenResponse> {\r\n    return this.http.post<TokenResponse>(this.apiUrl, { username, password }).pipe(\r\n      tap((tokens) => {\r\n        this._token$.next(tokens);\r\n        localStorage.setItem('authTokens', JSON.stringify(tokens));\r\n        this.router.navigate(['/app']);\r\n      }),\r\n      catchError((err) => {\r\n        console.error('Login error', err);\r\n        return throwError(() => new Error('Login failed'));\r\n      }),\r\n    );\r\n  }\r\n\r\n  loadTokenFromStorage() {\r\n    const saved = localStorage.getItem('authTokens');\r\n    if (saved) this._token$.next(JSON.parse(saved));\r\n  }\r\n\r\n  logout() {\r\n    localStorage.removeItem('authTokens');\r\n    this._token$.next(null);\r\n    this.router.navigate(['/auth']);\r\n  }\r\n\r\n  get tokenValue(): TokenResponse | null {\r\n    return this._token$.value;\r\n  }\r\n\r\n  get isAuthenticated(): boolean {\r\n    const saved = localStorage.getItem('authTokens');\r\n    return !!saved;\r\n  }\r\n}\r\n",
+            "properties": [
+                {
+                    "name": "access",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 7
+                },
+                {
+                    "name": "refresh",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 8
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": [],
+            "isDuplicate": true,
+            "duplicateId": 1,
+            "duplicateName": "TokenResponse-1"
+        },
+        {
             "name": "User",
             "id": "interface-User-d4821beac0e4a852e513391b7470981c4353fdd95a18628bb68136c8695b489ee15b926e2e5031bc26cf30e1508e0a362c3ee13a06734702b4d15af140e485d5",
             "file": "src/stories/user.ts",
@@ -320,7 +578,374 @@
             "extends": []
         }
     ],
-    "injectables": [],
+    "injectables": [
+        {
+            "name": "AuthService",
+            "id": "injectable-AuthService-9cd38d6d3156ac52fee99272ecd2998637f94a79d5a016ed535597f6b8a5d488b67caae9e993960617acf3dacccab14d53ffc737a3235263171916f89426842b",
+            "file": "src/app/services/auth.ts",
+            "properties": [
+                {
+                    "name": "_token$",
+                    "defaultValue": "new BehaviorSubject<TokenResponse | null>(null)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "apiUrl",
+                    "defaultValue": "'/api/auth/token/'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "router",
+                    "defaultValue": "inject(Router)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19,
+                    "modifierKind": [
+                        123
+                    ]
+                },
+                {
+                    "name": "token$",
+                    "defaultValue": "this._token$.asObservable()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "modifierKind": [
+                        148
+                    ]
+                }
+            ],
+            "methods": [
+                {
+                    "name": "loadTokenFromStorage",
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 37,
+                    "deprecated": false,
+                    "deprecationMessage": ""
+                },
+                {
+                    "name": "login",
+                    "args": [
+                        {
+                            "name": "username",
+                            "type": "string",
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        },
+                        {
+                            "name": "password",
+                            "type": "string",
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "Observable<TokenResponse>",
+                    "typeParameters": [],
+                    "line": 23,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "jsdoctags": [
+                        {
+                            "name": "username",
+                            "type": "string",
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        },
+                        {
+                            "name": "password",
+                            "type": "string",
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "logout",
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 42,
+                    "deprecated": false,
+                    "deprecationMessage": ""
+                }
+            ],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "description": "",
+            "rawdescription": "\n",
+            "sourceCode": "import { inject, Injectable } from '@angular/core';\r\nimport { HttpClient } from '@angular/common/http';\r\nimport { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';\r\nimport { Router } from '@angular/router';\r\n\r\nexport interface TokenResponse {\r\n  access: string;\r\n  refresh: string;\r\n}\r\n\r\n@Injectable({\r\n  providedIn: 'root',\r\n})\r\nexport class AuthService {\r\n  private readonly apiUrl = '/api/auth/token/';\r\n\r\n  private readonly _token$ = new BehaviorSubject<TokenResponse | null>(null);\r\n  readonly token$ = this._token$.asObservable();\r\n  private router = inject(Router);\r\n\r\n  constructor(private http: HttpClient) {}\r\n\r\n  login(username: string, password: string): Observable<TokenResponse> {\r\n    return this.http.post<TokenResponse>(this.apiUrl, { username, password }).pipe(\r\n      tap((tokens) => {\r\n        this._token$.next(tokens);\r\n        localStorage.setItem('authTokens', JSON.stringify(tokens));\r\n        this.router.navigate(['/app']);\r\n      }),\r\n      catchError((err) => {\r\n        console.error('Login error', err);\r\n        return throwError(() => new Error('Login failed'));\r\n      }),\r\n    );\r\n  }\r\n\r\n  loadTokenFromStorage() {\r\n    const saved = localStorage.getItem('authTokens');\r\n    if (saved) this._token$.next(JSON.parse(saved));\r\n  }\r\n\r\n  logout() {\r\n    localStorage.removeItem('authTokens');\r\n    this._token$.next(null);\r\n    this.router.navigate(['/auth']);\r\n  }\r\n\r\n  get tokenValue(): TokenResponse | null {\r\n    return this._token$.value;\r\n  }\r\n\r\n  get isAuthenticated(): boolean {\r\n    const saved = localStorage.getItem('authTokens');\r\n    return !!saved;\r\n  }\r\n}\r\n",
+            "constructorObj": {
+                "name": "constructor",
+                "description": "",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "args": [
+                    {
+                        "name": "http",
+                        "type": "HttpClient",
+                        "deprecated": false,
+                        "deprecationMessage": ""
+                    }
+                ],
+                "line": 19,
+                "jsdoctags": [
+                    {
+                        "name": "http",
+                        "type": "HttpClient",
+                        "deprecated": false,
+                        "deprecationMessage": "",
+                        "tagName": {
+                            "text": "param"
+                        }
+                    }
+                ]
+            },
+            "accessors": {
+                "tokenValue": {
+                    "name": "tokenValue",
+                    "getSignature": {
+                        "name": "tokenValue",
+                        "type": "unknown",
+                        "returnType": "TokenResponse | null",
+                        "line": 48
+                    }
+                },
+                "isAuthenticated": {
+                    "name": "isAuthenticated",
+                    "getSignature": {
+                        "name": "isAuthenticated",
+                        "type": "boolean",
+                        "returnType": "boolean",
+                        "line": 52
+                    }
+                }
+            },
+            "extends": [],
+            "type": "injectable"
+        },
+        {
+            "name": "ProductsService",
+            "id": "injectable-ProductsService-ff12285d4797b89f75730a969fc55d8dd7e7b66509ff9c8ce9abdeeafdc150fd1f0dc3dc25ab79c947196a0063d12ab6f48f8ee53bdedb85844f1e15f5ea6f96",
+            "file": "src/app/services/products.service.ts",
+            "properties": [
+                {
+                    "name": "_products$",
+                    "defaultValue": "new BehaviorSubject<IProducts | null>(null)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "minRating",
+                    "defaultValue": "0",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18
+                },
+                {
+                    "name": "ordering",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19
+                },
+                {
+                    "name": "page",
+                    "defaultValue": "1",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 16
+                },
+                {
+                    "name": "pageSize",
+                    "defaultValue": "10",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17
+                },
+                {
+                    "name": "ProductApiUrl",
+                    "defaultValue": "'/api/products/'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 11,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "products$",
+                    "defaultValue": "this._products$.asObservable()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "modifierKind": [
+                        148
+                    ]
+                },
+                {
+                    "name": "ProductsApiUrl",
+                    "defaultValue": "'/api/products/'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 10,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getProductRating",
+                    "args": [
+                        {
+                            "name": "id",
+                            "type": "number",
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "Observable<ProductRating>",
+                    "typeParameters": [],
+                    "line": 44,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "jsdoctags": [
+                        {
+                            "name": "id",
+                            "type": "number",
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "loadProducts",
+                    "args": [],
+                    "optional": false,
+                    "returnType": "Observable<IProducts>",
+                    "typeParameters": [],
+                    "line": 23,
+                    "deprecated": false,
+                    "deprecationMessage": ""
+                }
+            ],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "description": "",
+            "rawdescription": "\n",
+            "sourceCode": "import { HttpClient, HttpParams } from '@angular/common/http';\r\nimport { Injectable } from '@angular/core';\r\nimport { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';\r\nimport { IProducts, ProductRating } from '../types/globalTypes';\r\n\r\n@Injectable({\r\n  providedIn: 'root',\r\n})\r\nexport class ProductsService {\r\n  private readonly ProductsApiUrl = '/api/products/';\r\n  private readonly ProductApiUrl = '/api/products/';\r\n\r\n  private readonly _products$ = new BehaviorSubject<IProducts | null>(null);\r\n  readonly products$ = this._products$.asObservable();\r\n\r\n  page = 1;\r\n  pageSize = 10;\r\n  minRating = 0;\r\n  ordering = '';\r\n\r\n  constructor(private http: HttpClient) {}\r\n\r\n  loadProducts(): Observable<IProducts> {\r\n    const params = new HttpParams({\r\n      fromObject: {\r\n        page: this.page,\r\n        page_size: this.pageSize,\r\n        min_rating: this.minRating,\r\n        ordering: this.ordering,\r\n      } as any,\r\n    });\r\n\r\n    return this.http.get<IProducts>(this.ProductsApiUrl, { params }).pipe(\r\n      tap((data) => {\r\n        this._products$.next(data);\r\n      }),\r\n      catchError((err) => {\r\n        console.error('Failed to load products', err);\r\n        return throwError(() => new Error(`${err.status} ${err.statusText}`));\r\n      }),\r\n    );\r\n  }\r\n\r\n  getProductRating(id: number): Observable<ProductRating> {\r\n    return this.http.get<ProductRating>(`${this.ProductApiUrl}${id}/rating/`);\r\n  }\r\n}\r\n",
+            "constructorObj": {
+                "name": "constructor",
+                "description": "",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "args": [
+                    {
+                        "name": "http",
+                        "type": "HttpClient",
+                        "deprecated": false,
+                        "deprecationMessage": ""
+                    }
+                ],
+                "line": 19,
+                "jsdoctags": [
+                    {
+                        "name": "http",
+                        "type": "HttpClient",
+                        "deprecated": false,
+                        "deprecationMessage": "",
+                        "tagName": {
+                            "text": "param"
+                        }
+                    }
+                ]
+            },
+            "extends": [],
+            "type": "injectable"
+        }
+    ],
     "guards": [],
     "interceptors": [],
     "classes": [],
@@ -328,7 +953,7 @@
     "components": [
         {
             "name": "App",
-            "id": "component-App-4abf9dbb7f8a26cdcfa0be745927956b566dc8106f332853f892abcf9463f22a2168896ec7403f5d17bed5a7b0fc15edcb83217ade4b93a75ca7cf8ff3051ae5",
+            "id": "component-App-cb4254390bb83fa01bbe3dce11b685bb0feb07350e3944520c68952031dc7a4cac665985b4346f5e8a7cc0a293892e94c80a3e81149bfd00ced68cde296d619e",
             "file": "src/app/app.ts",
             "encapsulation": [],
             "entryComponents": [],
@@ -347,6 +972,20 @@
             "outputsClass": [],
             "propertiesClass": [
                 {
+                    "name": "auth",
+                    "defaultValue": "inject(AuthService)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17,
+                    "modifierKind": [
+                        123
+                    ]
+                },
+                {
                     "name": "title",
                     "defaultValue": "signal('my-shop')",
                     "deprecated": false,
@@ -355,14 +994,25 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 12,
+                    "line": 16,
                     "modifierKind": [
                         124,
                         148
                     ]
                 }
             ],
-            "methodsClass": [],
+            "methodsClass": [
+                {
+                    "name": "logout",
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 19,
+                    "deprecated": false,
+                    "deprecationMessage": ""
+                }
+            ],
             "deprecated": false,
             "deprecationMessage": "",
             "hostBindings": [],
@@ -371,18 +1021,34 @@
             "imports": [
                 {
                     "name": "RouterOutlet"
+                },
+                {
+                    "name": "MatButtonModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatDividerModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatIconModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatDividerModule",
+                    "type": "module"
                 }
             ],
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { Component, signal } from '@angular/core';\r\nimport { RouterOutlet } from '@angular/router';\r\n\r\n@Component({\r\n  selector: 'app-root',\r\n  standalone: true,\r\n  imports: [RouterOutlet],\r\n  templateUrl: './app.html',\r\n  styleUrl: './app.css',\r\n})\r\nexport class App {\r\n  protected readonly title = signal('my-shop');\r\n}\r\n",
+            "sourceCode": "import { Component, computed, inject, signal } from '@angular/core';\r\nimport { RouterOutlet } from '@angular/router';\r\nimport { MatIconModule } from '@angular/material/icon';\r\nimport { MatDividerModule } from '@angular/material/divider';\r\nimport { MatButtonModule } from '@angular/material/button';\r\nimport { AuthService } from './services/auth';\r\n\r\n@Component({\r\n  selector: 'app-root',\r\n  standalone: true,\r\n  imports: [RouterOutlet, MatButtonModule, MatDividerModule, MatIconModule, MatDividerModule],\r\n  templateUrl: './app.html',\r\n  styleUrl: './app.css',\r\n})\r\nexport class App {\r\n  protected readonly title = signal('my-shop');\r\n  private auth = inject(AuthService);\r\n\r\n  logout() {\r\n    this.auth.logout();\r\n  }\r\n}\r\n",
             "styleUrl": "./app.css",
             "assetsDirs": [],
             "styleUrlsData": "",
             "stylesData": "",
             "extends": [],
-            "templateData": "<header class=\"p-4 border-b\">\r\n  <strong>My Shop</strong>\r\n</header>\r\n<main class=\"p-4\">\r\n  <router-outlet></router-outlet>\r\n</main>\r\n"
+            "templateData": "<header class=\"p-4 border-b flex justify-between\">\r\n  <strong>My Shop</strong>\r\n  <button mat-button color=\"warn\" type=\"button\" (click)=\"logout()\">Logout</button>\r\n</header>\r\n<main class=\"p-4\">\r\n  <router-outlet></router-outlet>\r\n</main>\r\n"
         },
         {
             "name": "AppPlaceholderComponent",
@@ -422,6 +1088,123 @@
             "styleUrlsData": "",
             "stylesData": "",
             "extends": []
+        },
+        {
+            "name": "Auth",
+            "id": "component-Auth-9f827b551d1ee1c349f9eacb764631703ab26b3a5c4061fbbdce2e0d973881063d316a6ead8cf2f4b5506a6d602a885d9ae3df06416d0703e2add11349ac5567",
+            "file": "src/app/auth/auth.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-auth",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./auth.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "auth",
+                    "defaultValue": "inject(AuthService)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "modifierKind": [
+                        123
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "onLogin",
+                    "args": [
+                        {
+                            "name": "data",
+                            "type": "literal type",
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 16,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "jsdoctags": [
+                        {
+                            "name": "data",
+                            "type": "literal type",
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": false,
+            "imports": [
+                {
+                    "name": "LoginFormComponent",
+                    "type": "component"
+                },
+                {
+                    "name": "MatSnackBarModule",
+                    "type": "module"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, inject } from '@angular/core';\r\nimport { LoginFormComponent } from './Login-Form';\r\nimport { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';\r\nimport { AuthService } from '../services/auth';\r\n\r\n@Component({\r\n  selector: 'app-auth',\r\n  imports: [LoginFormComponent, MatSnackBarModule],\r\n  templateUrl: './auth.html',\r\n  styleUrl: './auth.css',\r\n})\r\nexport class Auth {\r\n  constructor(private snackBar: MatSnackBar) {}\r\n  private auth = inject(AuthService);\r\n\r\n  onLogin(data: { email: string; password: string }) {\r\n    this.auth.login(data.email, data.password).subscribe({\r\n      next: (tokens) => this.snackBar.open(`Welcome, ${data.email}!`, 'Close', { duration: 3000 }),\r\n      error: (err) => this.snackBar.open(err.message, 'Close', { duration: 3000 }),\r\n    });\r\n  }\r\n}\r\n",
+            "styleUrl": "./auth.css",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "constructorObj": {
+                "name": "constructor",
+                "description": "",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "args": [
+                    {
+                        "name": "snackBar",
+                        "type": "MatSnackBar",
+                        "deprecated": false,
+                        "deprecationMessage": ""
+                    }
+                ],
+                "line": 12,
+                "jsdoctags": [
+                    {
+                        "name": "snackBar",
+                        "type": "MatSnackBar",
+                        "deprecated": false,
+                        "deprecationMessage": "",
+                        "tagName": {
+                            "text": "param"
+                        }
+                    }
+                ]
+            },
+            "extends": [],
+            "templateData": "<main>\r\n    <app-login-form (login)=\"onLogin($event)\"></app-login-form>\r\n</main>\r\n"
         },
         {
             "name": "ButtonComponent",
@@ -1086,6 +1869,94 @@
             "extends": []
         },
         {
+            "name": "LoginFormComponent",
+            "id": "component-LoginFormComponent-b8531ab2d893e7895db69df5a099bed13fa4d89852d51c870d45499f08b0f558c5976eadc271e31c00db3665e77415a61f70757c993c2ee029f17db39f43a76f",
+            "file": "src/app/auth/Login-Form.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-login-form",
+            "styleUrls": [],
+            "styles": [],
+            "template": "<mat-card class=\"p-6 max-w-sm mx-auto shadow-md\">\n  <h2 class=\"text-xl font-semibold mb-4 text-center\">Login</h2>\n\n  <form [formGroup]=\"form\" (ngSubmit)=\"submit()\" class=\"flex flex-col gap-4\">\n    <mat-form-field>\n      <mat-label>Email</mat-label>\n      <input matInput formControlName=\"email\" type=\"email\" placeholder=\"you@example.com\" />\n    </mat-form-field>\n\n    <mat-form-field>\n      <mat-label>Password</mat-label>\n      <input matInput formControlName=\"password\" type=\"password\" />\n    </mat-form-field>\n\n    <button\n      mat-raised-button\n      color=\"primary\"\n      type=\"submit\"\n      class=\"w-full\"\n      [disabled]=\"form.invalid\"\n    >\n      Sign In\n    </button>\n  </form>\n</mat-card>\n",
+            "templateUrl": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [
+                {
+                    "name": "login",
+                    "defaultValue": "new EventEmitter<{ email: string; password: string }>()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 52,
+                    "type": "EventEmitter"
+                }
+            ],
+            "propertiesClass": [
+                {
+                    "name": "form",
+                    "defaultValue": "new FormGroup({\n    email: new FormControl('', [Validators.required, Validators.email]),\n    password: new FormControl('', [Validators.required]),\n  })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 47
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "submit",
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 54,
+                    "deprecated": false,
+                    "deprecationMessage": ""
+                }
+            ],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "ReactiveFormsModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatFormFieldModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatInputModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatButtonModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatCardModule",
+                    "type": "module"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, EventEmitter, Output } from '@angular/core';\nimport { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';\nimport { MatFormFieldModule } from '@angular/material/form-field';\nimport { MatInputModule } from '@angular/material/input';\nimport { MatButtonModule } from '@angular/material/button';\nimport { MatCardModule } from '@angular/material/card';\n\n@Component({\n  selector: 'app-login-form',\n  standalone: true,\n  imports: [\n    ReactiveFormsModule,\n    MatFormFieldModule,\n    MatInputModule,\n    MatButtonModule,\n    MatCardModule,\n  ],\n  template: `\n    <mat-card class=\"p-6 max-w-sm mx-auto shadow-md\">\n      <h2 class=\"text-xl font-semibold mb-4 text-center\">Login</h2>\n\n      <form [formGroup]=\"form\" (ngSubmit)=\"submit()\" class=\"flex flex-col gap-4\">\n        <mat-form-field>\n          <mat-label>Email</mat-label>\n          <input matInput formControlName=\"email\" type=\"email\" placeholder=\"you@example.com\" />\n        </mat-form-field>\n\n        <mat-form-field>\n          <mat-label>Password</mat-label>\n          <input matInput formControlName=\"password\" type=\"password\" />\n        </mat-form-field>\n\n        <button\n          mat-raised-button\n          color=\"primary\"\n          type=\"submit\"\n          class=\"w-full\"\n          [disabled]=\"form.invalid\"\n        >\n          Sign In\n        </button>\n      </form>\n    </mat-card>\n  `,\n})\nexport class LoginFormComponent {\n  form = new FormGroup({\n    email: new FormControl('', [Validators.required, Validators.email]),\n    password: new FormControl('', [Validators.required]),\n  });\n\n  @Output() login = new EventEmitter<{ email: string; password: string }>();\n\n  submit() {\n    if (this.form.valid) {\n      this.login.emit(this.form.value as { email: string; password: string });\n    }\n  }\n}\n",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": []
+        },
+        {
             "name": "PageComponent",
             "id": "component-PageComponent-21dd6eb370b4983b5c21c84d40e6f54d266a9d9af9889e6e76b35c43058bd53b3e451bad089d5adf4bea46647ba10265a2fa8cb15630398e75636307d4817fc6",
             "file": "src/stories/page.component.ts",
@@ -1178,6 +2049,280 @@
             ],
             "stylesData": "",
             "extends": []
+        },
+        {
+            "name": "Product",
+            "id": "component-Product-89552b46ec91933702a755d93412db73138932ffa51dea2084e243577f0fc08a6ea17056f3d7987630066386f9bd327977493b433a2771c1c5ff5625bd345f42",
+            "file": "src/app/product/product.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-product",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./product.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "productsService",
+                    "defaultValue": "inject(ProductsService)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "rating$",
+                    "defaultValue": "this.route.paramMap.pipe(\r\n    switchMap((params) => {\r\n      const id = Number(params.get('id'));\r\n      return this.productsService.getProductRating(id);\r\n    }),\r\n  )",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Observable<ProductRating>",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Get productId from route params and fetch rating</p>\n",
+                    "line": 21,
+                    "rawdescription": "\nGet productId from route params and fetch rating",
+                    "modifierKind": [
+                        148
+                    ]
+                },
+                {
+                    "name": "route",
+                    "defaultValue": "inject(ActivatedRoute)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": false,
+            "imports": [
+                {
+                    "name": "MatCard"
+                },
+                {
+                    "name": "MatProgressSpinner"
+                },
+                {
+                    "name": "AsyncPipe",
+                    "type": "pipe"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, inject } from '@angular/core';\r\nimport { ProductsService } from '../services/products.service';\r\nimport { ProductRating } from '../types/globalTypes';\r\nimport { ActivatedRoute } from '@angular/router';\r\nimport { Observable, switchMap } from 'rxjs';\r\nimport { MatCard } from '@angular/material/card';\r\nimport { MatProgressSpinner } from '@angular/material/progress-spinner';\r\nimport { AsyncPipe } from '@angular/common';\r\n\r\n@Component({\r\n  selector: 'app-product',\r\n  imports: [MatCard, MatProgressSpinner, AsyncPipe],\r\n  templateUrl: './product.html',\r\n  styleUrl: './product.css',\r\n})\r\nexport class Product {\r\n  private readonly route = inject(ActivatedRoute);\r\n  private readonly productsService = inject(ProductsService);\r\n\r\n  /** Get productId from route params and fetch rating */\r\n  readonly rating$: Observable<ProductRating> = this.route.paramMap.pipe(\r\n    switchMap((params) => {\r\n      const id = Number(params.get('id'));\r\n      return this.productsService.getProductRating(id);\r\n    }),\r\n  );\r\n}\r\n",
+            "styleUrl": "./product.css",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "@let rating = rating$ | async;\r\n\r\n@defer (when rating) {\r\n  @if (rating) {\r\n    <mat-card class=\"p-6 max-w-md mx-auto shadow-md rounded-xl\">\r\n      <h2 class=\"text-xl font-semibold mb-2 text-center\">Product #{{ rating.product_id }}</h2>\r\n\r\n      <div class=\"text-center text-gray-700\">\r\n        <p class=\"text-lg font-medium\">Average Rating: ⭐ {{ rating.avg_rating }}</p>\r\n        <p>Total Votes: {{ rating.count }}</p>\r\n      </div>\r\n    </mat-card>\r\n  }\r\n\r\n} @placeholder {\r\n  <mat-card class=\"p-6 text-gray-500 text-center\">\r\n    <p>Preparing rating info...</p>\r\n  </mat-card>\r\n\r\n} @loading {\r\n  <div class=\"flex justify-center p-10\">\r\n    <mat-spinner diameter=\"40\"></mat-spinner>\r\n  </div>\r\n}\r\n"
+        },
+        {
+            "name": "Products",
+            "id": "component-Products-9ffc8e1e35c3767a849cc0f5a12a0799b02d449f9649a3f7e9a399f9923d114101cb4849eac5dc4398dabac7855126be12bfcbb5123f47270e9b0e7a37545b91",
+            "file": "src/app/products/products.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-products",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./products.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "cdr",
+                    "defaultValue": "inject(ChangeDetectorRef)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 33,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "dataSource",
+                    "defaultValue": "new MatTableDataSource<IProduct>([])",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 36
+                },
+                {
+                    "name": "displayedColumns",
+                    "defaultValue": "['id', 'name', 'price', '_avg', 'created_at', 'action']",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 37
+                },
+                {
+                    "name": "products$",
+                    "defaultValue": "this.productsService.products$",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 35,
+                    "modifierKind": [
+                        148
+                    ]
+                },
+                {
+                    "name": "productsService",
+                    "defaultValue": "inject(ProductsService)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 32,
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "sort",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "MatSort",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 39,
+                    "decorators": [
+                        {
+                            "name": "ViewChild",
+                            "stringifiedArguments": "MatSort"
+                        }
+                    ],
+                    "modifierKind": [
+                        171
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "ngAfterViewInit",
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 41,
+                    "deprecated": false,
+                    "deprecationMessage": ""
+                }
+            ],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": false,
+            "imports": [
+                {
+                    "name": "AsyncPipe",
+                    "type": "pipe"
+                },
+                {
+                    "name": "DatePipe",
+                    "type": "pipe"
+                },
+                {
+                    "name": "CurrencyPipe",
+                    "type": "pipe"
+                },
+                {
+                    "name": "MatTableModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatCardModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatSortModule",
+                    "type": "module"
+                },
+                {
+                    "name": "MatProgressSpinnerModule",
+                    "type": "module"
+                },
+                {
+                    "name": "RouterLink"
+                },
+                {
+                    "name": "MatButton"
+                },
+                {
+                    "name": "RouterOutlet"
+                },
+                {
+                    "name": "MatDivider"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { AfterViewInit, ChangeDetectorRef, Component, inject, ViewChild } from '@angular/core';\r\nimport { AsyncPipe, DatePipe, CurrencyPipe } from '@angular/common';\r\nimport { MatTableDataSource, MatTableModule } from '@angular/material/table';\r\nimport { MatCardModule } from '@angular/material/card';\r\nimport { MatProgressSpinnerModule } from '@angular/material/progress-spinner';\r\nimport { ProductsService } from '../services/products.service';\r\nimport { MatSort, MatSortModule } from '@angular/material/sort';\r\nimport { IProduct, IProducts } from '../types/globalTypes';\r\nimport { RouterLink, RouterOutlet } from '@angular/router';\r\nimport { MatButton } from '@angular/material/button';\r\nimport { MatDivider } from '@angular/material/divider';\r\n\r\n@Component({\r\n  selector: 'app-products',\r\n  imports: [\r\n    AsyncPipe,\r\n    DatePipe,\r\n    CurrencyPipe,\r\n    MatTableModule,\r\n    MatCardModule,\r\n    MatSortModule,\r\n    MatProgressSpinnerModule,\r\n    RouterLink,\r\n    MatButton,\r\n    RouterOutlet,\r\n    MatDivider,\r\n  ],\r\n  templateUrl: './products.html',\r\n  styleUrl: './products.css',\r\n})\r\nexport class Products implements AfterViewInit {\r\n  private readonly productsService = inject(ProductsService);\r\n  private readonly cdr = inject(ChangeDetectorRef);\r\n\r\n  readonly products$ = this.productsService.products$;\r\n  dataSource = new MatTableDataSource<IProduct>([]);\r\n  displayedColumns: string[] = ['id', 'name', 'price', '_avg', 'created_at', 'action'];\r\n\r\n  @ViewChild(MatSort) sort!: MatSort;\r\n\r\n  ngAfterViewInit() {\r\n    this.productsService.loadProducts().subscribe({\r\n      next: (data: IProducts) => {\r\n        if (data?.results?.length) {\r\n          this.dataSource.data = data.results;\r\n          this.dataSource.sort = this.sort;\r\n          this.cdr.detectChanges(); // ✅\r\n        }\r\n      },\r\n    });\r\n  }\r\n}\r\n",
+            "styleUrl": "./products.css",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "implements": [
+                "AfterViewInit"
+            ],
+            "templateData": "@let products = products$ | async;\r\n\r\n@defer (when products) {\r\n  @if (products) {\r\n    <mat-card class=\"p-4 shadow-md rounded-xl\">\r\n      <h2 class=\"text-lg font-semibold mb-4\">Product List</h2>\r\n\r\n      <table mat-table [dataSource]=\"dataSource\" matSort class=\"mat-elevation-z2 w-full\">\r\n        <!-- ID -->\r\n        <ng-container matColumnDef=\"id\">\r\n          <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>\r\n          <td mat-cell *matCellDef=\"let p\">{{ p.id }}</td>\r\n        </ng-container>\r\n\r\n        <!-- Name -->\r\n        <ng-container matColumnDef=\"name\">\r\n          <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>\r\n          <td mat-cell *matCellDef=\"let p\">{{ p.name }}</td>\r\n        </ng-container>\r\n\r\n        <!-- Price -->\r\n        <ng-container matColumnDef=\"price\">\r\n          <th mat-header-cell *matHeaderCellDef mat-sort-header>Price</th>\r\n          <td mat-cell *matCellDef=\"let p\">{{ p.price | currency: 'USD' }}</td>\r\n        </ng-container>\r\n\r\n        <!-- Avg Rating -->\r\n        <ng-container matColumnDef=\"_avg\">\r\n          <th mat-header-cell *matHeaderCellDef mat-sort-header>Avg Rating</th>\r\n          <td mat-cell *matCellDef=\"let p\">{{ p._avg ?? '—' }}</td>\r\n        </ng-container>\r\n\r\n        <!-- Created -->\r\n        <ng-container matColumnDef=\"created_at\">\r\n          <th mat-header-cell *matHeaderCellDef mat-sort-header>Created</th>\r\n          <td mat-cell *matCellDef=\"let p\">{{ p.created_at | date: 'mediumDate' }}</td>\r\n        </ng-container>\r\n\r\n        <ng-container matColumnDef=\"action\">\r\n          <th mat-header-cell *matHeaderCellDef mat-sort-header>action</th>\r\n          <td mat-cell *matCellDef=\"let p\">\r\n            <button\r\n              mat-button=\"filled\"\r\n              routerLink=\"/products/{{ p.id }}/rating\"\r\n              color=\"primary\"\r\n              type=\"button\"\r\n            >\r\n              View\r\n            </button>\r\n          </td>\r\n        </ng-container>\r\n\r\n        <!-- Header + Rows -->\r\n        <tr mat-header-row *matHeaderRowDef=\"displayedColumns\"></tr>\r\n        <tr mat-row *matRowDef=\"let row; columns: displayedColumns\"></tr>\r\n\r\n        <!-- No Data Row -->\r\n        <tr class=\"mat-row\" *matNoDataRow>\r\n          <td class=\"mat-cell\" colspan=\"5\">No products found</td>\r\n        </tr>\r\n      </table>\r\n\r\n      <p class=\"text-sm text-gray-500 mt-4\">Total products: {{ products.count }}</p>\r\n    </mat-card>\r\n  }\r\n} @placeholder {\r\n  <mat-card class=\"p-4 text-gray-500\">\r\n    <p>Preparing product list...</p>\r\n  </mat-card>\r\n} @loading {\r\n  <div class=\"flex justify-center p-10\">\r\n    <mat-spinner diameter=\"40\"></mat-spinner>\r\n  </div>\r\n}\r\n\r\n<mat-divider></mat-divider>\r\n<div class=\"p-4 flex justify-center\">\r\n  <router-outlet></router-outlet>\r\n</div>\r\n"
         }
     ],
     "modules": [],
@@ -1201,7 +2346,27 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "ApplicationConfig",
-                "defaultValue": "{\r\n  providers: [\r\n    provideBrowserGlobalErrorListeners(),\r\n    provideZoneChangeDetection({ eventCoalescing: true }),\r\n    provideRouter(routes),\r\n  ],\r\n}"
+                "defaultValue": "{\r\n  providers: [\r\n    provideBrowserGlobalErrorListeners(),\r\n    provideZoneChangeDetection({ eventCoalescing: true }),\r\n    provideRouter(routes),\r\n    provideHttpClient(withInterceptors([authInterceptor])),\r\n  ],\r\n}"
+            },
+            {
+                "name": "authGuard",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "src/app/services/auth.guard.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "CanActivateFn",
+                "defaultValue": "() => {\n  const auth = inject(AuthService);\n  const router = inject(Router);\n\n  if (auth.isAuthenticated) {\n    return true;\n  } else {\n    router.navigate(['/auth']);\n    return false;\n  }\n}"
+            },
+            {
+                "name": "authInterceptor",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "src/app/services/auth.interceptor.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "HttpInterceptorFn",
+                "defaultValue": "(req, next) => {\n  const auth = inject(AuthService);\n  const token = auth.tokenValue?.access;\n\n  if (token) {\n    req = req.clone({\n      setHeaders: { Authorization: `Bearer ${token}` },\n    });\n  }\n\n  return next(req);\n}"
             },
             {
                 "name": "environment",
@@ -1222,6 +2387,16 @@
                 "deprecationMessage": "",
                 "type": "object",
                 "defaultValue": "{\r\n  production: false,\r\n  useMsw: true,\r\n  apiBaseUrl: '/api/',\r\n}"
+            },
+            {
+                "name": "guestGuard",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "src/app/services/guest.guard.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "CanActivateFn",
+                "defaultValue": "() => {\n  const auth = inject(AuthService);\n  const router = inject(Router);\n\n  if (auth.isAuthenticated) {\n    router.navigate(['/app']);\n    return false;\n  } else {\n    return true;\n  }\n}"
             },
             {
                 "name": "handlers",
@@ -1251,7 +2426,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Routes",
-                "defaultValue": "[\r\n  { path: '', component: HomeComponent, pathMatch: 'full' },\r\n  { path: 'dev', component: DevIndexComponent },\r\n  { path: 'dev/auth', component: DevAuthComponent },\r\n  { path: 'dev/products', component: DevProductsComponent },\r\n  { path: 'dev/products/:id/rating', component: DevProductRatingComponent },\r\n  { path: 'app', component: AppPlaceholderComponent },\r\n  { path: '**', redirectTo: '' },\r\n]"
+                "defaultValue": "[\r\n  { path: '', component: HomeComponent, pathMatch: 'full' },\r\n  { path: 'dev', component: DevIndexComponent },\r\n  { path: 'dev/auth', component: DevAuthComponent },\r\n  { path: 'dev/products', component: DevProductsComponent },\r\n  { path: 'dev/products/:id/rating', component: DevProductRatingComponent },\r\n\r\n  { path: 'auth', canActivate: [guestGuard], component: Auth },\r\n  { path: 'app', canActivate: [authGuard], component: AppPlaceholderComponent },\r\n  {\r\n    path: 'products',\r\n    canActivate: [authGuard],\r\n    component: Products,\r\n    children: [{ path: ':id/rating', canActivate: [authGuard], component: Product }],\r\n  },\r\n\r\n  { path: '**', redirectTo: '' },\r\n]"
             },
             {
                 "name": "worker",
@@ -1396,7 +2571,31 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "ApplicationConfig",
-                    "defaultValue": "{\r\n  providers: [\r\n    provideBrowserGlobalErrorListeners(),\r\n    provideZoneChangeDetection({ eventCoalescing: true }),\r\n    provideRouter(routes),\r\n  ],\r\n}"
+                    "defaultValue": "{\r\n  providers: [\r\n    provideBrowserGlobalErrorListeners(),\r\n    provideZoneChangeDetection({ eventCoalescing: true }),\r\n    provideRouter(routes),\r\n    provideHttpClient(withInterceptors([authInterceptor])),\r\n  ],\r\n}"
+                }
+            ],
+            "src/app/services/auth.guard.ts": [
+                {
+                    "name": "authGuard",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "src/app/services/auth.guard.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CanActivateFn",
+                    "defaultValue": "() => {\n  const auth = inject(AuthService);\n  const router = inject(Router);\n\n  if (auth.isAuthenticated) {\n    return true;\n  } else {\n    router.navigate(['/auth']);\n    return false;\n  }\n}"
+                }
+            ],
+            "src/app/services/auth.interceptor.ts": [
+                {
+                    "name": "authInterceptor",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "src/app/services/auth.interceptor.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "HttpInterceptorFn",
+                    "defaultValue": "(req, next) => {\n  const auth = inject(AuthService);\n  const token = auth.tokenValue?.access;\n\n  if (token) {\n    req = req.clone({\n      setHeaders: { Authorization: `Bearer ${token}` },\n    });\n  }\n\n  return next(req);\n}"
                 }
             ],
             "src/environments/environment.prod.ts": [
@@ -1423,6 +2622,18 @@
                     "defaultValue": "{\r\n  production: false,\r\n  useMsw: true,\r\n  apiBaseUrl: '/api/',\r\n}"
                 }
             ],
+            "src/app/services/guest.guard.ts": [
+                {
+                    "name": "guestGuard",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "src/app/services/guest.guard.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CanActivateFn",
+                    "defaultValue": "() => {\n  const auth = inject(AuthService);\n  const router = inject(Router);\n\n  if (auth.isAuthenticated) {\n    router.navigate(['/app']);\n    return false;\n  } else {\n    return true;\n  }\n}"
+                }
+            ],
             "src/mocks/data.ts": [
                 {
                     "name": "products",
@@ -1444,7 +2655,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Routes",
-                    "defaultValue": "[\r\n  { path: '', component: HomeComponent, pathMatch: 'full' },\r\n  { path: 'dev', component: DevIndexComponent },\r\n  { path: 'dev/auth', component: DevAuthComponent },\r\n  { path: 'dev/products', component: DevProductsComponent },\r\n  { path: 'dev/products/:id/rating', component: DevProductRatingComponent },\r\n  { path: 'app', component: AppPlaceholderComponent },\r\n  { path: '**', redirectTo: '' },\r\n]"
+                    "defaultValue": "[\r\n  { path: '', component: HomeComponent, pathMatch: 'full' },\r\n  { path: 'dev', component: DevIndexComponent },\r\n  { path: 'dev/auth', component: DevAuthComponent },\r\n  { path: 'dev/products', component: DevProductsComponent },\r\n  { path: 'dev/products/:id/rating', component: DevProductRatingComponent },\r\n\r\n  { path: 'auth', canActivate: [guestGuard], component: Auth },\r\n  { path: 'app', canActivate: [authGuard], component: AppPlaceholderComponent },\r\n  {\r\n    path: 'products',\r\n    canActivate: [authGuard],\r\n    component: Products,\r\n    children: [{ path: ':id/rating', canActivate: [authGuard], component: Product }],\r\n  },\r\n\r\n  { path: '**', redirectTo: '' },\r\n]"
                 }
             ],
             "src/mocks/browser.ts": [
@@ -1600,9 +2811,21 @@
                 "filename": "src/app/app.routes.ts"
             },
             {
+                "name": "Auth",
+                "kind": "component",
+                "path": "auth",
+                "filename": "src/app/app.routes.ts"
+            },
+            {
                 "name": "AppPlaceholderComponent",
                 "kind": "component",
                 "path": "app",
+                "filename": "src/app/app.routes.ts"
+            },
+            {
+                "name": "Products",
+                "kind": "component",
+                "path": "products",
                 "filename": "src/app/app.routes.ts"
             }
         ]
@@ -1646,7 +2869,25 @@
                 "linktype": "component",
                 "name": "App",
                 "coveragePercent": 0,
-                "coverageCount": "0/2",
+                "coverageCount": "0/4",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/auth/Login-Form.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "LoginFormComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/4",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/auth/auth.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "Auth",
+                "coveragePercent": 0,
+                "coverageCount": "0/4",
                 "status": "low"
             },
             {
@@ -1737,6 +2978,117 @@
                 "name": "HomeComponent",
                 "coveragePercent": 0,
                 "coverageCount": "0/2",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/product/product.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "Product",
+                "coveragePercent": 25,
+                "coverageCount": "1/4",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/products/products.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "Products",
+                "coveragePercent": 0,
+                "coverageCount": "0/8",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/services/auth.guard.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "authGuard",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/services/auth.interceptor.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "authInterceptor",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/services/auth.ts",
+                "type": "injectable",
+                "linktype": "injectable",
+                "name": "AuthService",
+                "coveragePercent": 0,
+                "coverageCount": "0/9",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/services/auth.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "TokenResponse",
+                "coveragePercent": 0,
+                "coverageCount": "0/3",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/services/guest.guard.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "guestGuard",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/services/products.service.ts",
+                "type": "injectable",
+                "linktype": "injectable",
+                "name": "ProductsService",
+                "coveragePercent": 0,
+                "coverageCount": "0/12",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/types/globalTypes.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "IProduct",
+                "coveragePercent": 0,
+                "coverageCount": "0/8",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/types/globalTypes.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "IProductRating",
+                "coveragePercent": 0,
+                "coverageCount": "0/3",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/types/globalTypes.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "IProducts",
+                "coveragePercent": 0,
+                "coverageCount": "0/5",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/types/globalTypes.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "ProductRating",
+                "coveragePercent": 0,
+                "coverageCount": "0/4",
                 "status": "low"
             },
             {

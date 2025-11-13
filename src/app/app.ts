@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
@@ -15,6 +15,7 @@ import { AuthService } from './services/auth';
 export class App {
   protected readonly title = signal('my-shop');
   private auth = inject(AuthService);
+  readonly isAuthenticated = this.auth.isAuthenticated;
 
   logout() {
     this.auth.logout();

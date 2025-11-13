@@ -1,205 +1,106 @@
-# 🅰️ Angular 20 App — Material UI + Tailwind + Storybook
+# 🛍️ My Shop (Angular + Material + Tailwind)
 
-A modern Angular 20 project using **Angular Material** for UI, **Tailwind CSS** for utility styling, **RxJS** for global state, and **Storybook** for component documentation.
+A modern Angular application featuring **product listing**, **rating display**, and **authentication** — built with **Angular 18**, **Material UI**, **TailwindCSS**, and **Storybook**.
 
 ---
 
 ## 🚀 Features
 
-- ✅ Angular 20 with standalone components
-- 🎨 Angular Material + Tailwind CSS styling
-- 🔁 RxJS-based global state (auth, products)
-- 💬 Storybook integration for visual component testing
-- 🧱 Modern control flow: `@defer`, `@let`, `@if`
-- 🔐 Auth service with token persistence in `localStorage`
-- 🛍️ Product list using `MatTable` and deferred loading
+- 🧩 **Standalone Angular Components**
+- 🎨 **Angular Material** + **TailwindCSS** styling
+- 🔁 **Signals**, `@defer`, and modern Angular template syntax (`@if`, `@for`, `@let`)
+- 📦 **Products List** with pagination, sorting, and rating
+- 💬 **ProductCard** and **ProductsList** (Storybook-ready presentational components)
+- 🔐 **Authentication system** (login/logout with token storage)
+- ⚙️ **Reactive services** with RxJS and BehaviorSubjects
+- 🔄 **HTTP Interceptors** for token handling and refresh logic (optional)
 
 ---
 
-## 🧩 Project Structure
+## 🧰 Tech Stack
 
-```
-src/
-├── app/
-│   ├── components/
-│   │   ├── login-form/
-│   │   │   ├── login-form.component.ts
-│   │   │   ├── login-form.component.html
-│   │   │   └── login-form.stories.ts
-│   │   ├── products/
-│   │   │   ├── products.component.ts
-│   │   │   ├── products.component.html
-│   │   │   └── products.stories.ts
-│   │   └── product-detail/
-│   │       ├── product-detail.component.ts
-│   │       └── product-detail.component.html
-│   ├── services/
-│   │   ├── auth.service.ts
-│   │   └── products.service.ts
-│   └── app.routes.ts
-└── styles.css (Tailwind entry)
-```
+- **Angular 18+**
+- **RxJS**
+- **Angular Material**
+- **TailwindCSS**
+- **Storybook**
+- **TypeScript**
 
 ---
 
-## ⚙️ Installation
+## 🧑‍💻 Getting Started
 
-### 1️⃣ Clone the repo
-
-```bash
-git clone https://github.com/yourusername/angular20-material-storybook.git
-cd angular20-material-storybook
-```
-
-### 2️⃣ Install dependencies
+### 1️⃣ Install dependencies
 
 ```bash
 npm install
 ```
 
----
-
-## 🧵 Setup Environment
-
-For Angular, use `environment.ts` instead:
-
-```ts
-export const environment = {
-  production: false,
-  apiUrl: 'http://localhost:8000/api',
-};
-```
-
----
-
-## 🎨 Tailwind CSS Setup
-
-Tailwind is already configured (via `postcss.config.cjs` and `tailwind.config.cjs`).
-
-If you add new HTML classes, run:
-
-```bash
-npm run build
-```
-
-to ensure purging works correctly.
-
----
-
-## 🧱 Running the Angular App
+### 2️⃣ Run the development server
 
 ```bash
 npm start
-```
-
-or
-
-```bash
+# or
 ng serve
 ```
 
-Then open your browser at **[http://localhost:4200](http://localhost:4200)**.
+The app runs by default on [http://localhost:4200](http://localhost:4200).
 
----
-
-## 📘 Running Storybook
-
-Storybook is integrated for UI component testing.
+### 3️⃣ Run Storybook
 
 ```bash
 npm run storybook
 ```
 
-Then visit **[http://localhost:6006](http://localhost:6006)**.
+Then open [http://localhost:6006](http://localhost:6006) to view the UI components.
 
-To build Storybook for deployment:
+---
 
-```bash
-npm run build-storybook
+## 🧱 Project Structure
+
+```
+src/
+├── app/
+│   ├── services/          # Products & Auth services
+│   ├── components/
+│   │   ├── products/      # Main products feature
+│   │   ├── products-list/
+│   │   └── product-card/  # Simple UI card for a product
+│   └── types/             # Global interfaces
+├── styles.css             # Tailwind setup
+└── main.ts                # Entry point
 ```
 
-Output will be in `.storybook-static/`.
+---
+
+## 🔑 Auth Flow
+
+- User logs in via `/auth` → gets token saved to `localStorage`
+- AuthService exposes reactive `token$` and `isAuthenticated`
+- Logout clears tokens and redirects to `/auth`
 
 ---
 
-## 🧰 Common Commands
+## 🧩 Storybook Components
 
-| Command                   | Description                 |
-| ------------------------- | --------------------------- |
-| `npm start`               | Run Angular dev server      |
-| `npm run build`           | Build app for production    |
-| `npm run lint`            | Lint code                   |
-| `npm run test`            | Run unit tests              |
-| `npm run storybook`       | Launch Storybook            |
-| `npm run build-storybook` | Build Storybook static site |
+- `ProductCardComponent` – displays product info (name, price, rating)
+- `ProductsListComponent` – table with pagination and ordering
+
+Run Storybook to preview reusable UI blocks visually.
 
 ---
 
-## 🔐 Authentication Flow
+## 🧹 Scripts
 
-- Login via the `LoginFormComponent`
-- The `AuthService` sends credentials to `/api/auth/token/`
-- Stores `{ access, refresh }` in `localStorage`
-- Exposes `isAuthenticated` getter for guards + templates
-- Guards redirect unauthenticated users to `/auth`
-
----
-
-## 🛍️ Product Features
-
-- Fetches products via `/api/products/`
-- Displays table with Material UI + sorting
-- Uses `@defer` and `@loading` for lazy-rendered UX
-- Product detail view fetches `/api/products/:id/rating/`
-- RxJS observables manage state and async flow
+| Command             | Description          |
+| ------------------- | -------------------- |
+| `npm start`         | Run dev server       |
+| `npm run build`     | Build for production |
+| `npm run storybook` | Launch Storybook     |
+| `npm run test`      | Run unit tests       |
 
 ---
 
-## 🧱 Storybook Example
+## 🧡 Author
 
-Example: `login-form.stories.ts`
-
-```ts
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
-import { LoginFormComponent } from './login-form.component';
-
-const meta: Meta<LoginFormComponent> = {
-  title: 'Auth/Login Form',
-  component: LoginFormComponent,
-  decorators: [
-    moduleMetadata({
-      imports: [LoginFormComponent],
-    }),
-  ],
-};
-
-export default meta;
-type Story = StoryObj<LoginFormComponent>;
-
-export const Default: Story = {
-  args: {},
-};
-```
-
-Run `npm run storybook` to preview it.
-
----
-
-## 🧭 Routing Rules
-
-- `/auth` → Login page (if not authenticated)
-- `/products` → Product list
-- `/products/:id` → Product details + rating
-- AuthGuard prevents navigation when not logged in
-
----
-
-## 🧩 Technologies Used
-
-| Tech                 | Purpose               |
-| -------------------- | --------------------- |
-| **Angular 20**       | Core framework        |
-| **Angular Material** | UI components         |
-| **Tailwind CSS**     | Utility-first styling |
-| **RxJS**             | State management      |
-| **Storybook 7+**     | UI documentation      |
+Made with Angular, Material & Tailwind — for modern frontend development.

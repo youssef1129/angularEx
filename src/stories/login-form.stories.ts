@@ -1,11 +1,11 @@
 import { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
-import { LoginFormComponent } from '../app/auth/Login-Form';
 import { fn } from 'storybook/test';
+import { LoginForm } from '../app/components/login-form/login-form';
 
-const meta: Meta<LoginFormComponent> = {
+const meta: Meta<LoginForm> = {
   title: 'Forms/LoginForm',
-  component: LoginFormComponent,
+  component: LoginForm,
   decorators: [
     moduleMetadata({
       providers: [],
@@ -17,7 +17,7 @@ const meta: Meta<LoginFormComponent> = {
 };
 
 export default meta;
-type Story = StoryObj<LoginFormComponent>;
+type Story = StoryObj<LoginForm>;
 
 export const Default: Story = {
   args: {

@@ -16,6 +16,16 @@ import { RouterLink } from '@angular/router';
         <button type="button" routerLink="/" class="rounded border px-3 py-2 hover:bg-gray-50">
           ← Retour accueil
         </button>
+        <button type="button" routerLink="/auth" class="rounded border px-3 py-2 hover:bg-gray-50">
+          Login
+        </button>
+        <button
+          type="button"
+          routerLink="/products"
+          class="rounded border px-3 py-2 hover:bg-gray-50"
+        >
+          List of products
+        </button>
       </nav>
     </section>
   `,
