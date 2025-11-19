@@ -1,9 +1,38 @@
-<header class="p-4 border-b flex justify-between">
-  <strong>My Shop</strong>
+<header class="p-4 border-b bg-white shadow-sm flex items-center justify-between">
+  <div routerLink="/" class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition">
+    <mat-icon fontIcon="storefront" class="text-blue-600"></mat-icon>
+    <span class="text-lg font-semibold tracking-wide">My Shop</span>
+  </div>
+
   @if (isAuthenticated()) {
-    <button mat-button color="warn" type="button" (click)="logout()">Logout</button>
+    <div class="flex items-center gap-6">
+      <div
+        class="relative flex items-center cursor-pointer hover:text-blue-600 transition"
+        routerLink="/wishlist"
+      >
+        <mat-icon fontIcon="bookmark_heart"></mat-icon>
+      </div>
+
+      <div
+        class="relative flex items-center gap-2 cursor-pointer hover:text-blue-600 transition"
+        routerLink="/cart"
+      >
+        <mat-icon fontIcon="shopping_bag"></mat-icon>
+
+        <span class="font-medium">Cart</span>
+
+        <span
+          class="absolute -top-2 -right-3 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full shadow"
+        >
+          {{ cartCount() }}
+        </span>
+      </div>
+
+      <button mat-raised-button color="warn" (click)="logout()" class="font-medium">Logout</button>
+    </div>
   }
 </header>
+
 <main class="p-4">
   <router-outlet></router-outlet>
 </main>

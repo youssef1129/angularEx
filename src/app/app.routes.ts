@@ -10,6 +10,7 @@ import { Products } from './products/products';
 import { guestGuard } from './services/guest.guard';
 import { authGuard } from './services/auth.guard';
 import { Product } from './product/product';
+import { Cart } from './cart/cart';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -26,6 +27,10 @@ export const routes: Routes = [
     component: Products,
     children: [{ path: ':id/rating', canActivate: [authGuard], component: Product }],
   },
-
+  {
+    path: 'cart',
+    canActivate: [authGuard],
+    component: Cart,
+  },
   { path: '**', redirectTo: '' },
 ];

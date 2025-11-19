@@ -7,6 +7,12 @@ export interface Product {
   ratings: { user_id: number; value: number }[];
 }
 
+export interface Card {
+  name: string;
+  price: number;
+  quantity: number;
+}
+
 export const products: Product[] = [
   {
     id: 1,
@@ -169,4 +175,11 @@ export const products: Product[] = [
     owner_id: 17,
     ratings: [{ user_id: 9, value: 4 }],
   },
+];
+
+export const cards: Card[] = [
+  { name: 'Stylo Bleu', price: 2.5, quantity: 10 },
+  { name: 'Cahier A5', price: 3.9, quantity: 5 },
+  { name: 'Classeur Rouge', price: 4.5, quantity: 7 },
+  { name: 'Crayon HB', price: 1.2, quantity: 20 },
 ];
