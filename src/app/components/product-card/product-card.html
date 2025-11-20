@@ -21,7 +21,6 @@
     </p>
   </div>
 
-  <!-- QUANTITY SELECTOR -->
   <div class="flex items-center justify-center gap-4 mt-4">
     <button
       (click)="decrease()"
@@ -43,7 +42,13 @@
   </div>
 
   <div class="mt-4">
-    <button (click)="addToCart()" mat-raised-button color="primary" class="w-full">
+    <button
+      [disabled]="isInCart"
+      (click)="addToCart()"
+      mat-raised-button
+      color="primary"
+      class="w-full"
+    >
       Add to Cart
     </button>
   </div>

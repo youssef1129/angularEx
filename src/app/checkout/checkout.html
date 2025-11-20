@@ -1,0 +1,49 @@
+<mat-card class="p-4 shadow rounded-lg flex flex-col gap-4">
+  <h3 class="text-xl font-semibold mb-2">Billing & Payment</h3>
+
+  <form [formGroup]="form" class="flex flex-col gap-4" (ngSubmit)="checkout()">
+    <mat-form-field appearance="fill">
+      <mat-label>Full Name</mat-label>
+      <input matInput formControlName="fullName" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Address</mat-label>
+      <input matInput formControlName="address" />
+    </mat-form-field>
+
+    <mat-divider></mat-divider>
+    <p class="font-semibold text-gray-700">Payment Details</p>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Card Number</mat-label>
+      <input matInput type="text" formControlName="cardNumber" placeholder="1234123412341234" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Cardholder Name</mat-label>
+      <input matInput type="text" formControlName="cardName" placeholder="John Doe" />
+    </mat-form-field>
+
+    <div class="grid grid-cols-2 gap-4">
+      <mat-form-field appearance="fill">
+        <mat-label>Expiration (MM/YY)</mat-label>
+        <input matInput type="text" formControlName="cardExpiration" placeholder="MM/YY" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>CVV</mat-label>
+        <input matInput type="text" formControlName="cardCvv" placeholder="123" />
+      </mat-form-field>
+    </div>
+
+    <button mat-raised-button color="primary" class="w-full mt-2" type="submit">
+      Pay {{ total() | currency: 'USD' }}
+    </button>
+  </form>
+</mat-card>

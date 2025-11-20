@@ -11,6 +11,7 @@ import { guestGuard } from './services/guest.guard';
 import { authGuard } from './services/auth.guard';
 import { Product } from './product/product';
 import { Cart } from './cart/cart';
+import { Checkout } from './checkout/checkout';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -31,6 +32,11 @@ export const routes: Routes = [
     path: 'cart',
     canActivate: [authGuard],
     component: Cart,
+  },
+  {
+    path: 'checkout',
+    canActivate: [authGuard],
+    component: Checkout,
   },
   { path: '**', redirectTo: '' },
 ];

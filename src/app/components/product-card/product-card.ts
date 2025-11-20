@@ -21,7 +21,9 @@ export class ProductCard {
 
   quantity = 1;
   private readonly cartService = inject(CartService);
-
+  get isInCart(): boolean {
+    return this.cartService.isProductInCart(this.id);
+  }
   get stars(): number[] {
     return [1, 2, 3, 4, 5];
   }

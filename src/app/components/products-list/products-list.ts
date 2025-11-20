@@ -1,4 +1,4 @@
-import { Component, Input, EventEmitter, Output } from '@angular/core';
+import { Component, Input, EventEmitter, Output, inject } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
@@ -6,9 +6,11 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatCardModule } from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { IProducts } from '../../types/globalTypes';
+import { ProductCard } from '../product-card/product-card';
+import { MatDialog } from '@angular/material/dialog';
+import { Product } from '../../product/product';
 
 @Component({
   selector: 'app-products-list',
@@ -22,7 +24,7 @@ import { IProducts } from '../../types/globalTypes';
     MatButtonModule,
     MatSelectModule,
     MatProgressSpinnerModule,
-    RouterLink,
+    ProductCard,
   ],
   templateUrl: './products-list.html',
   styleUrl: './products-list.css',
@@ -32,4 +34,13 @@ export class ProductsList {
   @Input() ordering!: string;
   @Output() orderingChange = new EventEmitter<string>();
   @Output() pageChange = new EventEmitter<any>();
+
+  private dialog = inject(MatDialog);
+
+  openProductModal(product: any) {
+    this.dialog.open(Product, {
+      data: product,
+      width: '400px',
+    });
+  }
 }

@@ -1,15 +1,12 @@
-@let rating = rating$ | async;
-@let params = params$ | async;
-
-@defer (when rating && params) {
-  @if (rating && params) {
+@defer (when data) {
+  @if (data) {
     <app-product-card
-      [name]="params.name"
-      [price]="params.price"
-      [created_at]="params.created_at"
-      [avgRating]="rating.avg_rating"
-      [id]="params.id"
-    />
+      [id]="data.id"
+      [name]="data.name"
+      [price]="data.price"
+      [created_at]="data.created_at"
+      [avgRating]="data._avg"
+    ></app-product-card>
   }
 } @placeholder {
   <mat-card class="p-6 text-gray-500 text-center">

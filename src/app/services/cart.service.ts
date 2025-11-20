@@ -17,7 +17,7 @@ export class CartService {
 
   readonly cart = this._cart.asReadonly();
 
-  readonly count = computed(() => this._cart().reduce((sum, item) => sum + item.quantity, 0));
+  readonly count = computed(() => this._cart().reduce((sum) => sum + 1, 0));
 
   private save() {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this._cart()));
@@ -53,5 +53,9 @@ export class CartService {
   clear() {
     this._cart.set([]);
     this.save();
+  }
+
+  isProductInCart(id: number): boolean {
+    return this._cart().some((item) => item.id === id);
   }
 }
