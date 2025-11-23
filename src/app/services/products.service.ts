@@ -40,4 +40,8 @@ export class ProductsService {
   getProductRating(id: number): Observable<ProductRating> {
     return this.http.get<ProductRating>(`${this.ApiUrl}${id}/rating/`);
   }
+
+  getProductById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.ApiUrl}${id}/`);
+  }
 }

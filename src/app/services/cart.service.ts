@@ -5,6 +5,7 @@ export interface CartItem {
   name: string;
   price: number;
   quantity: number;
+  isWishlisted?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -57,5 +58,12 @@ export class CartService {
 
   isProductInCart(id: number): boolean {
     return this._cart().some((item) => item.id === id);
+  }
+
+  setItemWishlisted(id: number, isWishlisted: boolean) {
+    const updated = this._cart().map((item) => (item.id === id ? { ...item, isWishlisted } : item));
+
+    this._cart.set(updated);
+    this.save();
   }
 }

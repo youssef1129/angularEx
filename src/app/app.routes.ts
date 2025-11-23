@@ -12,6 +12,7 @@ import { authGuard } from './services/auth.guard';
 import { Product } from './product/product';
 import { Cart } from './cart/cart';
 import { Checkout } from './checkout/checkout';
+import { ProductCard } from './components/product-card/product-card';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -26,8 +27,8 @@ export const routes: Routes = [
     path: 'products',
     canActivate: [authGuard],
     component: Products,
-    children: [{ path: ':id/rating', canActivate: [authGuard], component: Product }],
   },
+  { path: 'products/:id', canActivate: [authGuard], component: ProductCard },
   {
     path: 'cart',
     canActivate: [authGuard],

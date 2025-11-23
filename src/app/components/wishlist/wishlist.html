@@ -1,0 +1,24 @@
+<div class="bg-white p-8 rounded-lg shadow-md">
+  <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">My Wishlist</h2>
+
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+    @defer (when wishlist()) {
+      @let items = wishlist();
+
+      @for (item of items; track item.id) {
+        <mat-card
+          class="relative p-5 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-1 cursor-pointer bg-white dark:bg-gray-800"
+          (click)="goToProduct(item.id)"
+        >
+          <h3 class="text-lg font-semibold truncate mb-2 text-gray-800">
+            {{ item.name }}
+          </h3>
+
+          <p class="text-blue-600 font-bold text-xl">{{ item.price.toFixed(2) | currency }}</p>
+        </mat-card>
+      }
+    } @loading {
+      <p class="text-gray-500 col-span-3 text-center">Loading wishlist...</p>
+    }
+  </div>
+</div>

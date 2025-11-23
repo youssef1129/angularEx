@@ -53,4 +53,48 @@ export const handlers = [
       { status: 200 },
     );
   }),
+
+  // Product Get /api/products/:id/
+  http.get(`${API}/products/:id/`, async ({ params }) => {
+    const id = Number(params['id']);
+    const p = products.find((x) => x.id === id);
+    if (!p) return HttpResponse.json({ detail: 'Not found.' }, { status: 404 });
+    return HttpResponse.json(p, { status: 200 });
+  }),
+
+  // Mock coupon endpoint
+  http.get(`${API}/coupon/:code/`, async ({ params }) => {
+    const code = (params['code'] || '').toString().toUpperCase();
+
+    // Define some example coupons
+    const coupons = [
+      { code: 'SAVE10', discount: 10, description: 'Save 10% on your order' },
+      { code: 'SAVE20', discount: 20, description: 'Save 20% on your order' },
+      { code: 'FREESHIP', discount: 0, description: 'Free shipping' },
+    ];
+
+    const coupon = coupons.find((c) => c.code === code);
+
+    if (!coupon) {
+      return HttpResponse.json({ detail: 'Invalid coupon code' }, { status: 404 });
+    }
+
+    return HttpResponse.json(coupon, { status: 200 });
+  }),
+
+  // Validate cart (returns price summary)
+  http.post(`${API}/cart/validate/`, async ({ request }) => {
+    const { items } = request.body as any;
+    const total = items.reduce((sum: number, item: any) => sum + item.price * item.quantity, 0);
+    return HttpResponse.json({ total }, { status: 200 });
+  }),
+
+  // Create order
+  http.post(`${API}/order/`, async ({ request }) => {
+    const orderId = Math.floor(Math.random() * 1000000);
+    return HttpResponse.json(
+      { id: orderId, status: 'confirmed', ...request?.body },
+      { status: 200 },
+    );
+  }),
 ];
