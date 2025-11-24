@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CartService, CartItem } from '../services/cart.service';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule, CurrencyPipe } from '@angular/common';
@@ -32,11 +32,15 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class Checkout {
   private readonly cartService = inject(CartService);
   private readonly fb = inject(FormBuilder);
-  private _snackBar = inject(MatSnackBar);
+  private readonly snackBar = inject(MatSnackBar);
   readonly cart = this.cartService.cart;
-  readonly total = computed(() =>
-    this.cart().reduce((sum, item) => sum + item.price * item.quantity, 0),
-  );
+  total = signal<number>(0);
+
+  orderConfirmation = signal<{ id: number; status: string } | null>(null);
+
+  constructor() {
+    this.cartService.validation$.subscribe((value) => this.total.set(value));
+  }
 
   form: FormGroup = this.fb.group({
     fullName: ['', Validators.required],
@@ -44,17 +48,30 @@ export class Checkout {
     address: ['', Validators.required],
     cardNumber: ['', [Validators.required, Validators.pattern(/^\d{16}$/)]],
     cardName: ['', Validators.required],
-    // cardExpiration: ['', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])/\d{2}$/)]],
+    cardExpiration: ['', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]],
     cardCvv: ['', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
   });
 
   checkout() {
-    if (this.form.valid) {
-      this._snackBar.open('Checkout successful!', 'Close');
-      this.cartService.clear();
-      this.form.reset();
-    } else {
+    if (!this.form.valid) {
       this.form.markAllAsTouched();
+      return;
     }
+
+    const orderData = this.form.value;
+
+    this.cartService.placeOrder(orderData).subscribe({
+      next: (res: any) => {
+        this.orderConfirmation.set({ id: res.id, status: res.status });
+        this.snackBar.open('Order placed successfully!', 'Close', { duration: 3000 });
+        this.cartService.clear();
+        this.form.reset();
+      },
+      error: (err) => this.snackBar.open('Failed to place order', 'Close', { duration: 3000 }),
+    });
+  }
+
+  closeModal() {
+    this.orderConfirmation.set(null);
   }
 }

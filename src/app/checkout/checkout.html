@@ -47,3 +47,24 @@
     </button>
   </form>
 </mat-card>
+
+<!-- Order Confirmation Modal -->
+<ng-container *ngIf="orderConfirmation()">
+  <div class="fixed inset-0 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-lg p-6 w-96">
+      <h2 class="text-xl font-bold mb-4 text-center">🎉 Order Confirmed!</h2>
+      <p class="text-center mb-2">
+        Order ID: <span class="font-mono">{{ orderConfirmation()?.id }}</span>
+      </p>
+      <p class="text-center text-green-600 font-semibold">{{ orderConfirmation()?.status }}</p>
+      <div class="mt-6 text-center">
+        <button
+          (click)="closeModal()"
+          class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-container>

@@ -5,6 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { CurrencyPipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
+import { WishlistService } from '../../services/wishlist.service';
 
 @Component({
   selector: 'app-wishlist',
@@ -13,13 +14,13 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrl: './wishlist.css',
 })
 export class Wishlist {
-  private readonly cartService = inject(CartService);
+  private readonly wishlistService = inject(WishlistService);
   private readonly router = inject(Router);
 
   readonly wishlist = signal<any>([]);
 
   constructor() {
-    this.wishlist.set(this.cartService.cart().filter((item) => item.isWishlisted));
+    this.wishlist.set(this.wishlistService.wishlist());
   }
 
   goToProduct(id: number) {

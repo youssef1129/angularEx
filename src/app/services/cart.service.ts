@@ -1,4 +1,6 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable, signal, computed } from '@angular/core';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 export interface CartItem {
   id: number;
@@ -15,10 +17,10 @@ export class CartService {
   private readonly _cart = signal<CartItem[]>(
     JSON.parse(localStorage.getItem(this.STORAGE_KEY) || '[]'),
   );
-
   readonly cart = this._cart.asReadonly();
-
   readonly count = computed(() => this._cart().reduce((sum) => sum + 1, 0));
+
+  constructor(private http: HttpClient) {}
 
   private save() {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this._cart()));
@@ -60,10 +62,30 @@ export class CartService {
     return this._cart().some((item) => item.id === id);
   }
 
-  setItemWishlisted(id: number, isWishlisted: boolean) {
-    const updated = this._cart().map((item) => (item.id === id ? { ...item, isWishlisted } : item));
+  // Reactive total
+  private validationSubject = new BehaviorSubject<number>(0);
+  public readonly validation$: Observable<number> = this.validationSubject.asObservable();
 
-    this._cart.set(updated);
-    this.save();
+  validateCart(discount: number = 0) {
+    const items = this._cart();
+
+    return this.http.post<{ total: number }>('/api/cart/validate/', { items }).pipe(
+      tap((res) => {
+        const totalWithDiscount = discount > 0 ? res.total * (1 - discount / 100) : res.total;
+        this.validationSubject.next(totalWithDiscount); // update reactive total
+        console.log('validated total with discount:', totalWithDiscount);
+      }),
+    );
+  }
+
+  getValidation(): number {
+    return this.validationSubject.value; // current value
+  }
+
+  placeOrder(orderData: any) {
+    const items = this._cart();
+    return this.http
+      .post('/api/order/', { items, ...orderData })
+      .pipe(tap((res: any) => console.log('Order response:', res)));
   }
 }

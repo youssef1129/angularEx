@@ -84,9 +84,12 @@ export const handlers = [
 
   // Validate cart (returns price summary)
   http.post(`${API}/cart/validate/`, async ({ request }) => {
-    const { items } = request.body as any;
+    const body: any = await request.json();
+    const items = body.items || [];
+
     const total = items.reduce((sum: number, item: any) => sum + item.price * item.quantity, 0);
-    return HttpResponse.json({ total }, { status: 200 });
+
+    return HttpResponse.json({ total, items }, { status: 200 });
   }),
 
   // Create order

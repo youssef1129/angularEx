@@ -59,7 +59,7 @@
           type="text"
           [value]="couponCode()"
           (input)="couponCode.set($any($event.target).value)"
-          placeholder="Enter coupon code"
+          placeholder="Enter coupon code (SAVE10)"
           class="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
 
@@ -95,7 +95,7 @@
           Clear Cart
         </button>
         <button
-          routerLink="/checkout"
+          (click)="proceedToCheckout()"
           class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
         >
           Proceed to Checkout
