@@ -1,31 +1,49 @@
-<header class="p-4 border-b bg-white shadow-sm flex items-center justify-between">
-  <div routerLink="/" class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition">
-    <mat-icon fontIcon="storefront" class="text-blue-600"></mat-icon>
-    <span class="text-lg font-semibold tracking-wide">My Shop</span>
+<header class="store-header">
+  <div class="store-header__left">
+    <a routerLink="/" class="store-logo">
+      <mat-icon fontIcon="storefront" class="store-logo__icon"></mat-icon>
+      <span class="store-title">Modern Store</span>
+    </a>
+    <nav class="store-nav">
+      <a routerLink="/products" class="store-nav__link">Products</a>
+      <a routerLink="/about" class="store-nav__link">About</a>
+      <a routerLink="/contact" class="store-nav__link">Contact</a>
+    </nav>
   </div>
-
-  @if (isAuthenticated()) {
-    <div class="flex items-center gap-6">
-      <div
-        class="relative flex items-center gap-2 cursor-pointer hover:text-blue-600 transition"
-        routerLink="/cart"
-      >
-        <mat-icon fontIcon="shopping_bag"></mat-icon>
-
-        <span class="font-medium">Cart</span>
-
-        <span
-          class="absolute -top-2 -right-3 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full shadow"
-        >
-          {{ cartCount() }}
-        </span>
+  <div class="store-header__center">
+    <input type="text" class="store-search" placeholder="Search products..." />
+  </div>
+  <div class="store-header__right">
+    <a routerLink="/cart" class="store-cart">
+      <mat-icon fontIcon="shopping_bag"></mat-icon>
+      <span>Cart</span>
+      <span class="store-cart__count">{{ cartCount() }}</span>
+    </a>
+    @if (isAuthenticated()) {
+      <div class="user-popover">
+        <button class="user-popover__btn">
+          <img class="w-7 h-7" src="https://avatar.iran.liara.run/public" />
+        </button>
+        <div class="user-popover__menu">
+          <a routerLink="/profile">Profile</a>
+          <button (click)="logout()">Logout</button>
+        </div>
       </div>
-
-      <button mat-raised-button color="warn" (click)="logout()" class="font-medium">Logout</button>
-    </div>
-  }
+    } @else {
+      <a routerLink="/auth" class="store-login">Login</a>
+    }
+  </div>
 </header>
-
-<main class="p-4">
+<main class="store-main">
   <router-outlet></router-outlet>
 </main>
+<footer class="store-footer">
+  <div class="store-footer__content">
+    <span>&copy; 2025 Modern Store. All rights reserved.</span>
+    <nav>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Help</a>
+    </nav>
+  </div>
+</footer>

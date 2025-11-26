@@ -13,6 +13,7 @@ import { Product } from './product/product';
 import { Cart } from './cart/cart';
 import { Checkout } from './checkout/checkout';
 import { ProductCard } from './components/product-card/product-card';
+import { Profile } from './profile/profile';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -38,6 +39,11 @@ export const routes: Routes = [
     path: 'checkout',
     canActivate: [authGuard],
     component: Checkout,
+  },
+  {
+    path: 'profile',
+    canActivate: [authGuard],
+    component: Profile,
   },
   { path: '**', redirectTo: '' },
 ];

@@ -10,6 +10,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
+import { ProfileService } from '../services/profile.service';
 
 @Component({
   selector: 'app-checkout',
@@ -33,13 +35,26 @@ export class Checkout {
   private readonly cartService = inject(CartService);
   private readonly fb = inject(FormBuilder);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly router = inject(Router);
+  private readonly profileService = inject(ProfileService);
+
   readonly cart = this.cartService.cart;
   total = signal<number>(0);
-
   orderConfirmation = signal<{ id: number; status: string } | null>(null);
 
   constructor() {
+    // Update total when cart is validated
     this.cartService.validation$.subscribe((value) => this.total.set(value));
+
+    // Pre-fill form with profile defaults if available
+    const profile = this.profileService.profile();
+    if (profile) {
+      this.form.patchValue({
+        fullName: profile.fullName || '',
+        email: profile.email || '',
+        address: profile.defaultAddress?.street || '',
+      });
+    }
   }
 
   form: FormGroup = this.fb.group({
@@ -58,7 +73,7 @@ export class Checkout {
       return;
     }
 
-    const orderData = this.form.value;
+    const orderData = { ...this.form.value, total: this.total() };
 
     this.cartService.placeOrder(orderData).subscribe({
       next: (res: any) => {
@@ -66,6 +81,7 @@ export class Checkout {
         this.snackBar.open('Order placed successfully!', 'Close', { duration: 3000 });
         this.cartService.clear();
         this.form.reset();
+        this.router.navigate(['/profile', res.id]);
       },
       error: (err) => this.snackBar.open('Failed to place order', 'Close', { duration: 3000 }),
     });

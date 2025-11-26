@@ -1,0 +1,152 @@
+<div class="profile-container">
+  <!-- PROFILE CARD -->
+  <mat-card class="p-6 rounded-xl shadow-md">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-semibold">My Profile</h2>
+
+      <button *ngIf="!editing()" mat-raised-button color="primary" (click)="editing.set(true)">
+        Edit Profile
+      </button>
+    </div>
+
+    <!-- ========================== -->
+    <!-- EDIT MODE -->
+    <!-- ========================== -->
+    <form [formGroup]="profileForm" *ngIf="editing(); else viewMode" class="space-y-8">
+      <!-- Section: Basic Info -->
+      <section>
+        <h3 class="text-lg font-semibold mb-3">Basic Information</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <mat-form-field>
+            <mat-label>Username</mat-label>
+            <input matInput formControlName="username" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" />
+          </mat-form-field>
+
+          <mat-form-field class="md:col-span-2">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="fullName" />
+          </mat-form-field>
+        </div>
+      </section>
+
+      <mat-divider></mat-divider>
+
+      <!-- Section: Address -->
+      <section>
+        <h3 class="text-lg font-semibold mb-3">Default Address</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <mat-form-field>
+            <mat-label>Street</mat-label>
+            <input matInput formControlName="street" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>City</mat-label>
+            <input matInput formControlName="city" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>ZIP Code</mat-label>
+            <input matInput formControlName="zip" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="country" />
+          </mat-form-field>
+        </div>
+      </section>
+
+      <mat-divider></mat-divider>
+
+      <!-- Section: Preferences -->
+      <section>
+        <h3 class="text-lg font-semibold mb-3">Preferences</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <mat-form-field appearance="outline">
+            <mat-label>Default Minimum Rating</mat-label>
+            <input matInput type="number" formControlName="defaultMinRating" />
+          </mat-form-field>
+
+          <mat-checkbox formControlName="newsletter" color="primary">
+            Subscribe to Newsletter
+          </mat-checkbox>
+        </div>
+      </section>
+
+      <div class="flex justify-end gap-3 mt-6">
+        <button mat-button (click)="editing.set(false)">Cancel</button>
+        <button mat-raised-button color="primary" (click)="saveProfile()">Save Changes</button>
+      </div>
+    </form>
+
+    <!-- ========================== -->
+    <!-- VIEW MODE -->
+    <!-- ========================== -->
+    <ng-template #viewMode>
+      <div class="space-y-8">
+        <!-- Basic Info -->
+        <section>
+          <h3 class="text-lg font-semibold text-gray-700">Basic Information</h3>
+          <p><strong>Name:</strong> {{ profileService.profile()?.fullName }}</p>
+          <p><strong>Email:</strong> {{ profileService.profile()?.email }}</p>
+          <p><strong>Username:</strong> {{ profileService.profile()?.username }}</p>
+        </section>
+
+        <mat-divider></mat-divider>
+
+        <!-- Address -->
+        <section>
+          <h3 class="text-lg font-semibold text-gray-700">Default Address</h3>
+          <p>{{ profileService.profile()?.defaultAddress?.street }}</p>
+          <p>
+            {{ profileService.profile()?.defaultAddress?.city }},
+            {{ profileService.profile()?.defaultAddress?.zip }}
+          </p>
+          <p>{{ profileService.profile()?.defaultAddress?.country }}</p>
+        </section>
+
+        <mat-divider></mat-divider>
+
+        <!-- Preferences -->
+        <section>
+          <h3 class="text-lg font-semibold text-gray-700">Preferences</h3>
+          <p>
+            <strong>Newsletter:</strong>
+            {{
+              profileService.profile()?.preferences?.newsletter ? 'Subscribed' : 'Not Subscribed'
+            }}
+          </p>
+          <p>
+            <strong>Minimum Rating Filter:</strong>
+            {{ profileService.profile()?.preferences?.defaultMinRating }} ⭐
+          </p>
+        </section>
+      </div>
+    </ng-template>
+  </mat-card>
+
+  <!-- ORDERS LIST -->
+  <mat-card class="orders-card">
+    <h2>Your Orders</h2>
+
+    <div class="orders-grid">
+      <div class="order-card" *ngFor="let o of profileService.profile()?.orders">
+        <div class="order-header">
+          <div class="order-id">#{{ o.id }}</div>
+          <div class="order-status">{{ o.status }}</div>
+        </div>
+        <div class="order-body">
+          <p><strong>Total:</strong> ${{ o.total }}</p>
+          <p><strong>Date:</strong> {{ o.date }}</p>
+        </div>
+      </div>
+    </div>
+  </mat-card>
+</div>

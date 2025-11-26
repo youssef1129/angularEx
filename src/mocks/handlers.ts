@@ -1,9 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { http, HttpResponse } from 'msw';
-import { products } from './data';
+import { products, userMockup } from './data';
 import { paginate, avgRating } from './utils';
 
 const API = '/api';
+let user = JSON.parse(localStorage.getItem('user') || 'null') || userMockup;
+
+// Persist helper
+function saveUser() {
+  localStorage.setItem('user', JSON.stringify(user));
+}
 
 export const handlers = [
   // Auth: POST /api/auth/token/ -> { access, refresh }
@@ -92,12 +98,49 @@ export const handlers = [
     return HttpResponse.json({ total, items }, { status: 200 });
   }),
 
-  // Create order
+  // POST /order/ → create order
   http.post(`${API}/order/`, async ({ request }) => {
-    const orderId = Math.floor(Math.random() * 1000000);
-    return HttpResponse.json(
-      { id: orderId, status: 'confirmed', ...request?.body },
-      { status: 200 },
-    );
+    const body: any = await request.json();
+    const orderId = Math.floor(Math.random() * 1_000_000);
+
+    const newOrder = {
+      id: orderId,
+      status: 'confirmed',
+      date: new Date().toISOString().slice(0, 10),
+      ...body,
+    };
+
+    user.orders.push(newOrder);
+    saveUser();
+
+    return HttpResponse.json(newOrder, { status: 200 });
+  }),
+
+  // GET /me/
+  http.get(`${API}/me/`, () => {
+    return HttpResponse.json(user, { status: 200 });
+  }),
+
+  // PATCH /me/
+  http.patch(`${API}/me/`, async ({ request }) => {
+    const patch: any = await request.json();
+    user = { ...user, ...patch };
+    saveUser();
+    return HttpResponse.json(user, { status: 200 });
+  }),
+
+  // GET /me/orders/
+  http.get(`${API}/me/orders/`, () => {
+    return HttpResponse.json(user.orders, { status: 200 });
+  }),
+
+  // GET /orders/:id/
+  http.get(`${API}/orders/:id/`, ({ params }) => {
+    const id = Number(params['id']);
+    const order = user.orders.find((o: any) => o.id === id);
+
+    if (!order) return HttpResponse.json({ detail: 'Not found.' }, { status: 404 });
+
+    return HttpResponse.json(order, { status: 200 });
   }),
 ];

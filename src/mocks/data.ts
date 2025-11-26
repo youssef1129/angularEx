@@ -225,3 +225,24 @@ export const cards: Card[] = [
   { name: 'Classeur Rouge', price: 4.5, quantity: 7 },
   { name: 'Crayon HB', price: 1.2, quantity: 20 },
 ];
+
+export const userMockup = {
+  id: 'u123',
+  username: 'demo_user',
+  email: 'demo@example.com',
+  fullName: 'Demo User',
+  defaultAddress: {
+    street: '123 Main St',
+    city: 'Paris',
+    zip: '75001',
+    country: 'France',
+  },
+  preferences: {
+    newsletter: true,
+    defaultMinRating: 3,
+  },
+  orders: [
+    { id: 101, status: 'confirmed', total: 1200, date: '2025-11-01' },
+    { id: 102, status: 'shipped', total: 800, date: '2025-11-10' },
+  ],
+};
