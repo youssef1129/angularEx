@@ -1,5 +1,5 @@
 import { Component, Input, EventEmitter, Output, inject } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
@@ -8,9 +8,9 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { IProducts } from '../../types/globalTypes';
-import { ProductCard } from '../product-card/product-card';
 import { MatDialog } from '@angular/material/dialog';
 import { Product } from '../../product/product';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-products-list',
@@ -24,7 +24,8 @@ import { Product } from '../../product/product';
     MatButtonModule,
     MatSelectModule,
     MatProgressSpinnerModule,
-    ProductCard,
+    CommonModule,
+    RouterLink,
   ],
   templateUrl: './products-list.html',
   styleUrl: './products-list.css',

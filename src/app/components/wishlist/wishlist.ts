@@ -3,13 +3,13 @@ import { Router } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { CurrencyPipe } from '@angular/common';
+import { CommonModule, CurrencyPipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { WishlistService } from '../../services/wishlist.service';
 
 @Component({
   selector: 'app-wishlist',
-  imports: [MatCardModule, MatIconModule, MatButtonModule, CurrencyPipe],
+  imports: [MatCardModule, MatIconModule, MatButtonModule, CurrencyPipe, CommonModule],
   templateUrl: './wishlist.html',
   styleUrl: './wishlist.css',
 })

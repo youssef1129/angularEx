@@ -1,42 +1,63 @@
-<div class="bg-white p-8 rounded-lg shadow-md">
-  <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">My Wishlist</h2>
+<div class="bg-gray-50 p-6 md:p-8 shadow-xl border border-gray-100">
+  <h2 class="text-3xl font-extrabold mb-8 text-gray-800 border-b pb-3 border-gray-200">
+    ❤️ My Wishlist
+  </h2>
 
-  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-    @defer (when wishlist()) {
-      @let items = wishlist();
+  @defer (when wishlist()) {
+    @let items = wishlist();
 
+    <div
+      class="grid gap-6 p-2"
+      [ngClass]="{
+        'sm:grid-cols-2': true,
+        'lg:grid-cols-3': true,
+        'xl:grid-cols-4': true,
+      }"
+    >
       @for (item of items; track item.id) {
-        <mat-card
-          class="relative p-5 rounded-2xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-1 cursor-pointer bg-white dark:bg-gray-800"
-          (click)="goToProduct(item.id)"
+        <div
+          class="relative flex flex-col group rounded-xl shadow-md hover:shadow-xl transition-all duration-300 bg-white border border-gray-200 overflow-hidden"
         >
-          <h3 class="text-lg font-semibold truncate mb-2 text-gray-800">
-            {{ item.name }}
-          </h3>
+          <div
+            class="relative h-48 bg-gray-100 flex items-center justify-center cursor-pointer"
+            (click)="goToProduct(item.id)"
+          >
+            <img
+              [src]="'https://picsum.photos/seed/' + item.id + '/300/200'"
+              alt="{{ item.name }}"
+              class="w-full h-full object-cover"
+            />
+          </div>
 
-          <p class="text-blue-600 font-bold text-xl">{{ item.price.toFixed(2) | currency }}</p>
-        </mat-card>
+          <div class="p-4 flex flex-col flex-1">
+            <h3 class="text-lg font-bold truncate mb-1 text-gray-900" [title]="item.name">
+              {{ item.name }}
+            </h3>
+
+            <p class="text-xl font-extrabold text-red-600 mb-3">
+              {{ item.price.toFixed(2) | currency }}
+            </p>
+
+            <div class="flex justify-end mt-auto pt-2">
+              <button
+                mat-button
+                color="warn"
+                class="text-red-500 hover:text-red-600"
+                (click)="$event.stopPropagation()"
+              >
+                Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
       }
-    } @loading {
-      <p class="text-gray-500 col-span-3 text-center">Loading wishlist...</p>
-    }
+    </div>
+  } @loading {
+    <p class="text-gray-500 col-span-full text-center py-10">Chargement de la liste d'envies...</p>
+  }
+
+  <div *ngIf="wishlist() && wishlist().length === 0" class="text-center py-10 text-gray-500">
+    <p class="text-xl font-medium">Votre liste d'envies est vide.</p>
+    <p class="mt-2 text-sm">Parcourez nos produits et ajoutez ceux qui vous plaisent !</p>
   </div>
 </div>
-
-<!-- <div class="p-4 w-72 bg-white rounded-xl shadow">
-  <h2 class="text-xl font-bold mb-4">Wishlist ❤️</h2>
-
-  @if (wishlist().length === 0) {
-    <p class="text-gray-500 text-sm">No items yet.</p>
-  }
-
-  @for (item of wishlist(); track item.id) {
-    <div
-      class="p-3 mb-3 border rounded-lg bg-gray-50 hover:bg-gray-100 cursor-pointer"
-      (click)="goToProduct(item.id)"
-    >
-      <div class="font-medium text-gray-800">{{ item.name }}</div>
-      <div class="text-blue-600 font-semibold">{{ item.price | currency }}</div>
-    </div>
-  }
-</div> -->
