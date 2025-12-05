@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { http, HttpResponse } from 'msw';
-import { products, userMockup } from './data';
+import { products, reviewsMock, userMockup } from './data';
 import { paginate, avgRating } from './utils';
 
 const API = '/api';
@@ -142,5 +142,38 @@ export const handlers = [
     if (!order) return HttpResponse.json({ detail: 'Not found.' }, { status: 404 });
 
     return HttpResponse.json(order, { status: 200 });
+  }),
+
+  // --- Reviews API ---
+  http.get(`${API}/products/:id/reviews/`, ({ params }) => {
+    const productId = Number(params['id']);
+    // Get reviews from localStorage or fallback to reviewsMock
+    const all = JSON.parse(localStorage.getItem('reviews') || 'null') || {};
+    let reviews = all[productId];
+    if (!reviews) {
+      // fallback to reviewsMock for initial data
+      reviews = Array.isArray(reviewsMock)
+        ? reviewsMock.filter((r) => r.productId === productId)
+        : [];
+    }
+    return HttpResponse.json({ count: reviews.length, results: reviews }, { status: 200 });
+  }),
+
+  http.post(`${API}/products/:id/reviews/`, async ({ params, request }) => {
+    const productId = Number(params['id']);
+    const body: any = await request.json();
+    const all = JSON.parse(localStorage.getItem('reviews') || 'null') || {};
+    if (!all[productId]) all[productId] = [];
+    const review = {
+      id: Math.floor(Math.random() * 1000000),
+      productId,
+      user: { id: user.id, username: user.username },
+      rating: body.rating,
+      comment: body.comment,
+      created_at: new Date().toISOString(),
+    };
+    all[productId].push(review);
+    localStorage.setItem('reviews', JSON.stringify(all));
+    return HttpResponse.json(review, { status: 201 });
   }),
 ];

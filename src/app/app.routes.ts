@@ -9,11 +9,11 @@ import { Auth } from './auth/auth';
 import { Products } from './products/products';
 import { guestGuard } from './services/guest.guard';
 import { authGuard } from './services/auth.guard';
-import { Product } from './product/product';
 import { Cart } from './cart/cart';
 import { Checkout } from './checkout/checkout';
 import { ProductCard } from './components/product-card/product-card';
 import { Profile } from './profile/profile';
+import { ProductPage } from './product-page/product-page';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -29,7 +29,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     component: Products,
   },
-  { path: 'products/:id', canActivate: [authGuard], component: ProductCard },
+  { path: 'products/:id', canActivate: [authGuard], component: ProductPage },
   {
     path: 'cart',
     canActivate: [authGuard],

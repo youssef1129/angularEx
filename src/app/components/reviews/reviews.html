@@ -1,0 +1,61 @@
+<div class="mb-8 p-3">
+  <h3 class="text-2xl font-extrabold mb-4 text-gray-900 flex items-center gap-2">
+    <mat-icon color="warn">star</mat-icon>
+    Customer Reviews
+  </h3>
+  <ng-container *ngIf="reviews$ | async as reviews; else loading">
+    <div *ngIf="reviews.length > 0; else noReviews">
+      <mat-card *ngFor="let r of reviews" class="mb-6">
+        <mat-card-header>
+          <div
+            mat-card-avatar
+            class="mat-avatar mat-bg-blue-100 text-blue-700 text-xl font-bold flex items-center justify-center"
+          >
+            {{ r.user.username[0] | uppercase }}
+          </div>
+          <mat-card-title class="flex items-center gap-2">
+            {{ r.user.username }}
+            <span class="flex gap-0.5">
+              <ng-container *ngFor="let s of [].constructor(r.rating)">
+                <mat-icon color="warn" fontIcon="star">star</mat-icon>
+              </ng-container>
+            </span>
+            <span class="text-xs text-gray-400 ml-2">
+              {{ r.created_at | date: 'shortDate' }}
+            </span>
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="text-gray-700 text-base">{{ r.comment }}</div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <ng-template #noReviews>
+      <div class="text-gray-400 italic text-center py-8">
+        No reviews yet. Be the first to review!
+      </div>
+    </ng-template>
+  </ng-container>
+  <ng-template #loading>
+    <div class="text-gray-400 text-center py-8">Loading reviews...</div>
+  </ng-template>
+
+  <form
+    (ngSubmit)="submitReview()"
+    class="mt-10 bg-gray-50 rounded-xl p-6 shadow flex flex-col gap-4"
+  >
+    <mat-form-field appearance="fill" class="w-32">
+      <mat-label>Your rating</mat-label>
+      <mat-select [(ngModel)]="rating" name="rating">
+        <mat-option *ngFor="let n of [1, 2, 3, 4, 5]" [value]="n">
+          {{ n }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Your review</mat-label>
+      <textarea matInput [(ngModel)]="comment" name="comment" rows="2"></textarea>
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit" class="self-end">Submit</button>
+  </form>
+</div>

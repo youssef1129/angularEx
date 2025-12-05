@@ -246,3 +246,56 @@ export const userMockup = {
     { id: 102, status: 'shipped', total: 800, date: '2025-11-10' },
   ],
 };
+
+export interface Review {
+  id: number;
+  productId: number;
+  user: {
+    id: string;
+    username: string;
+  };
+  rating: number;
+  comment: string;
+  created_at: string;
+}
+
+export interface ReviewsResponse {
+  count: number;
+  results: Review[];
+}
+
+export const reviewsMock: Review[] = [
+  {
+    id: 1,
+    productId: 11,
+    user: {
+      id: 'u123',
+      username: 'demo_user',
+    },
+    rating: 5,
+    comment: 'Excellent product! High quality and fast shipping.',
+    created_at: '2025-11-10',
+  },
+  {
+    id: 2,
+    productId: 11,
+    user: {
+      id: 'u456',
+      username: 'sarah_dev',
+    },
+    rating: 4,
+    comment: 'Great value for the price.',
+    created_at: '2025-11-12',
+  },
+  {
+    id: 3,
+    productId: 12,
+    user: {
+      id: 'u789',
+      username: 'alpha_test',
+    },
+    rating: 3,
+    comment: 'Decent but could be improved.',
+    created_at: '2025-11-13',
+  },
+];
