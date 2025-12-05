@@ -176,4 +176,58 @@ export const handlers = [
     localStorage.setItem('reviews', JSON.stringify(all));
     return HttpResponse.json(review, { status: 201 });
   }),
+
+  // Admin stats endpoint
+  http.get(`${API}/admin/stats`, async () => {
+    // Mock data for admin dashboard
+    const totalUsers = 1287;
+    const totalOrders = 542;
+    const totalRevenue = 18750.25;
+    const topProducts = products.slice(0, 4).map((p, i) => ({
+      productId: String(p.id),
+      name: p.name,
+      sold: 100 - i * 15,
+      revenue: (100 - i * 15) * p.price,
+    }));
+    const recentOrders = [
+      {
+        id: 'ORD-1001',
+        user: 'alice',
+        total: 120.5,
+        createdAt: new Date(Date.now() - 3600 * 1000 * 2).toISOString(),
+        status: 'Completed',
+      },
+      {
+        id: 'ORD-1002',
+        user: 'bob',
+        total: 45.0,
+        createdAt: new Date(Date.now() - 3600 * 1000 * 5).toISOString(),
+        status: 'Pending',
+      },
+      {
+        id: 'ORD-1003',
+        user: 'carol',
+        total: 78.99,
+        createdAt: new Date(Date.now() - 3600 * 1000 * 8).toISOString(),
+        status: 'Completed',
+      },
+      {
+        id: 'ORD-1004',
+        user: 'dave',
+        total: 33.5,
+        createdAt: new Date(Date.now() - 3600 * 1000 * 12).toISOString(),
+        status: 'Cancelled',
+      },
+    ];
+    return HttpResponse.json(
+      {
+        totalUsers,
+        totalOrders,
+        totalRevenue,
+        topProducts,
+        recentOrders,
+      },
+      { status: 200 },
+    );
+  }),
 ];

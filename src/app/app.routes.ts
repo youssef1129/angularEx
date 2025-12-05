@@ -14,6 +14,7 @@ import { Checkout } from './checkout/checkout';
 import { ProductCard } from './components/product-card/product-card';
 import { Profile } from './profile/profile';
 import { ProductPage } from './product-page/product-page';
+import { AdminDashboard } from './admin/admin-dashboard';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -44,6 +45,10 @@ export const routes: Routes = [
     path: 'profile',
     canActivate: [authGuard],
     component: Profile,
+  },
+  {
+    path: 'admin/dashboard',
+    component: AdminDashboard,
   },
   { path: '**', redirectTo: '' },
 ];
