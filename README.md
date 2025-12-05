@@ -81,10 +81,22 @@ src/
 
 ---
 
+## 🛡️ Admin Dashboard
+
+- 📊 **Global statistics**: users, orders, revenue
+- 🏆 **Top products**: best sellers and revenue
+- 🧾 **Recent orders**: latest order list with status
+- 🔗 Accessible at `/admin/dashboard`
+- 🧪 Storybook story: `AdminDashboard` for visual review
+- 🛠️ Mock API endpoint: `/api/admin/stats` (see MSW handlers)
+
+---
+
 ## 🧩 Storybook Components
 
 - `ProductCardComponent` – displays product info (name, price, rating)
 - `ProductsListComponent` – table with pagination and ordering
+- `AdminDashboard` – admin analytics and order management
 
 Run Storybook to preview reusable UI blocks visually.
 
