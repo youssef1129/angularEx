@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';
+import { BehaviorSubject, catchError, delay, Observable, of, tap, throwError } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
@@ -26,18 +26,24 @@ export class AuthService {
   }
 
   login(username: string, password: string): Observable<TokenResponse> {
-    return this.http.post<TokenResponse>(this.apiUrl, { username, password }).pipe(
-      tap((tokens) => {
-        this._token$.next(tokens);
-        localStorage.setItem('authTokens', JSON.stringify(tokens));
-        this.isAuthenticated.set(true);
-        this.router.navigate(['/products']);
-      }),
-      catchError((err) => {
-        console.error('Login error', err);
-        return throwError(() => new Error('Login failed'));
-      }),
-    );
+    if (username === 'admin@gmail.com' && password === 'Admin123') {
+      const mockResponse: TokenResponse = {
+        access: 'fake-jwt-token',
+        refresh: 'fake-refresh-token',
+      };
+
+      return of(mockResponse).pipe(
+        delay(500),
+        tap((tokens) => {
+          this._token$.next(tokens);
+          localStorage.setItem('authTokens', JSON.stringify(tokens));
+          this.isAuthenticated.set(true);
+          this.router.navigate(['/products']);
+        }),
+      );
+    } else {
+      return throwError(() => new Error('Identifiants invalides')).pipe(delay(500));
+    }
   }
 
   loadTokenFromStorage() {

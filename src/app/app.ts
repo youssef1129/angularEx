@@ -5,6 +5,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from './services/auth';
 import { CartService } from './services/cart.service';
+import { NotificationComponent } from './components/notification.component';
 
 @Component({
   selector: 'app-root',
@@ -16,6 +17,7 @@ import { CartService } from './services/cart.service';
     MatIconModule,
     MatDividerModule,
     RouterLinkWithHref,
+    NotificationComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

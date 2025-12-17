@@ -3,6 +3,7 @@ import { CommonModule, CurrencyPipe } from '@angular/common';
 import { CartService, CartItem } from '../services/cart.service';
 import { Router, RouterLink } from '@angular/router';
 import { Wishlist } from '../components/wishlist/wishlist';
+import { NotificationService } from '../services/notification.service';
 
 @Component({
   selector: 'app-cart',
@@ -19,6 +20,7 @@ export class Cart {
   readonly discount = signal(0);
   readonly couponMessage = signal('');
   private router = inject(Router);
+  private readonly notificationService = inject(NotificationService);
 
   readonly subtotal = computed(() =>
     this.cart().reduce((sum, item) => sum + item.price * item.quantity, 0),
@@ -63,6 +65,11 @@ export class Cart {
     } else {
       this.discount.set(0);
       this.couponMessage.set('Invalid coupon code');
+      this.notificationService.show({
+        message: 'Invalid coupon code',
+        action: 'Close',
+        duration: 3000,
+      });
     }
   }
 

@@ -9,9 +9,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatSelectModule } from '@angular/material/select';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { ProfileService } from '../services/profile.service';
+import { NotificationService } from '../services/notification.service';
 
 @Component({
   selector: 'app-checkout',
@@ -34,9 +34,9 @@ import { ProfileService } from '../services/profile.service';
 export class Checkout {
   private readonly cartService = inject(CartService);
   private readonly fb = inject(FormBuilder);
-  private readonly snackBar = inject(MatSnackBar);
   private readonly router = inject(Router);
   private readonly profileService = inject(ProfileService);
+  private readonly notificationService = inject(NotificationService);
 
   readonly cart = this.cartService.cart;
   total = signal<number>(0);
@@ -78,12 +78,21 @@ export class Checkout {
     this.cartService.placeOrder(orderData).subscribe({
       next: (res: any) => {
         this.orderConfirmation.set({ id: res.id, status: res.status });
-        this.snackBar.open('Order placed successfully!', 'Close', { duration: 3000 });
+        this.notificationService.show({
+          message: 'Order placed successfully!',
+          action: 'Close',
+          duration: 3000,
+        });
         this.cartService.clear();
         this.form.reset();
-        this.router.navigate(['/profile', res.id]);
+        this.router.navigate(['/profile']);
       },
-      error: (err) => this.snackBar.open('Failed to place order', 'Close', { duration: 3000 }),
+      error: (err) =>
+        this.notificationService.show({
+          message: 'Failed to place order',
+          action: 'Close',
+          duration: 3000,
+        }),
     });
   }
 
