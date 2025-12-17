@@ -9,8 +9,15 @@
     ></app-product-card>
   }
 } @placeholder {
-  <mat-card class="p-6 text-gray-500 text-center">
-    <p>Preparing rating info...</p>
+  <mat-card class="p-6 w-80 animate-pulse bg-gray-200">
+    <div class="h-40 bg-gray-300 mb-4 rounded"></div>
+    <!-- Image skeleton -->
+    <div class="h-6 bg-gray-300 mb-2 rounded w-3/4"></div>
+    <!-- Title skeleton -->
+    <div class="h-4 bg-gray-300 mb-2 rounded w-1/2"></div>
+    <!-- Price skeleton -->
+    <div class="h-4 bg-gray-300 mb-2 rounded w-1/4"></div>
+    <!-- Rating skeleton -->
   </mat-card>
 } @loading {
   <div class="flex justify-center p-10">

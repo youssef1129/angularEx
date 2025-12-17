@@ -38,20 +38,20 @@ export class ProductCard {
 
   constructor() {
     // Sync product from @Input immediately
-    effect(() => {
-      if (this.id && this.name && this.price) {
-        this.product.set({
-          id: this.id,
-          name: this.name,
-          price: this.price,
-          created_at: this.created_at ?? '',
-          ratings: this.avgRating ? [{ user_id: 0, value: this.avgRating }] : [],
-          owner_id: 0,
-          inStock: false,
-          itemLeft: 0,
-        });
-      }
-    });
+    // effect(() => {
+    //   if (this.id && this.name && this.price) {
+    //     this.product.set({
+    //       id: this.id,
+    //       name: this.name,
+    //       price: this.price,
+    //       created_at: this.created_at ?? '',
+    //       ratings: this.avgRating ? [{ user_id: 0, value: this.avgRating }] : [],
+    //       owner_id: 0,
+    //       inStock: false,
+    //       itemLeft: 0,
+    //     });
+    //   }
+    // });
 
     effect(() => {
       const routeId = Number(this.route.snapshot.paramMap.get('id'));
@@ -93,8 +93,8 @@ export class ProductCard {
 
     this.cartService.addToCart({
       id,
-      name: this.name!,
-      price: this.price!,
+      name: this.product().name!,
+      price: this.product().price!,
       quantity: this.quantity,
     });
   }
