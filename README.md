@@ -46,6 +46,18 @@ ng serve
 
 The app runs by default on [http://localhost:4200](http://localhost:4200).
 
+### ▶️ Run with Docker
+
+Build and start the app using Docker (requires Docker installed):
+
+```bash
+# Build the image and Run the container with docker compose
+
+docker-compose up -d
+```
+
+Then open [http://localhost:4201](http://localhost:4201) in your browser.
+
 ### 3️⃣ Run Storybook
 
 ```bash

@@ -10,7 +10,7 @@ import {
 import { ProductsService } from '../services/products.service';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ProductsList } from '../components/products-list/products-list';
@@ -21,14 +21,7 @@ import { debounceTime, Subject } from 'rxjs';
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [
-    AsyncPipe,
-    ProductsList,
-    RouterOutlet,
-    MatDividerModule,
-    MatProgressSpinnerModule,
-    MatCard,
-  ],
+  imports: [AsyncPipe, ProductsList, MatDividerModule, MatProgressSpinnerModule, MatCard],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })

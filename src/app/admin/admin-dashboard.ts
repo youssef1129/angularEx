@@ -1,5 +1,5 @@
 import { Component, signal, effect, inject } from '@angular/core';
-import { AsyncPipe, CommonModule } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,7 +11,6 @@ import { AdminService, AdminStats } from './admin.service';
   selector: 'app-admin-dashboard',
   standalone: true,
   imports: [
-    AsyncPipe,
     CommonModule,
     MatCardModule,
     MatTableModule,

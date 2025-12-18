@@ -1,14 +1,14 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { CartService, CartItem } from '../services/cart.service';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { Wishlist } from '../components/wishlist/wishlist';
 import { NotificationService } from '../services/notification.service';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule, CurrencyPipe, RouterLink, Wishlist],
+  imports: [CommonModule, CurrencyPipe, Wishlist],
   templateUrl: './cart.html',
   styleUrl: './cart.css',
 })
