@@ -104,12 +104,56 @@ Run Storybook to preview reusable UI blocks visually.
 
 ## 🧹 Scripts
 
-| Command             | Description          |
-| ------------------- | -------------------- |
-| `npm start`         | Run dev server       |
-| `npm run build`     | Build for production |
-| `npm run storybook` | Launch Storybook     |
-| `npm run test`      | Run unit tests       |
+| Command             | Description                         |
+| ------------------- | ----------------------------------- |
+| `npm start`         | Run dev server                      |
+| `npm run build`     | Build for production                |
+| `npm run storybook` | Launch Storybook                    |
+| `npm run test`      | Run unit tests                      |
+| `npm run lint`      | Run linter                          |
+| `npm run ci`        | Run CI pipeline locally (see below) |
+
+---
+
+## 🧪 Testing
+
+Run all unit tests:
+
+```bash
+npm test -- --watch=false
+```
+
+---
+
+## 🧹 Linting
+
+Run the linter (if configured):
+
+```bash
+npm run lint
+```
+
+---
+
+## 🚦 Continuous Integration (CI)
+
+A GitHub Actions workflow runs on every pull request to the `master` branch. It will:
+
+- Install dependencies
+- Lint the code
+- Run unit tests
+- Build the app
+
+You can find the workflow in `.github/workflows/ci.yml`.
+
+To run the same steps locally:
+
+```bash
+npm ci
+npm run lint --if-present
+npm test -- --watch=false
+npm run build
+```
 
 ---
 
